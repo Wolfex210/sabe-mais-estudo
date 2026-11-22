@@ -234,3 +234,7 @@
   background: currentColor;
   color: var(--background);
 }
+
+.protected-content body { -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.protected-content input, .protected-content textarea { -webkit-user-select: text; user-select: text; }
+@media print { .protected-content body { display: none !important; } }

@@ -15,6 +15,7 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { AuthProvider } from "@/lib/auth";
 import { LanguageProvider } from "@/components/LanguageProvider";
 import { PomodoroProvider } from "@/components/PomodoroProvider";
+import { ContentProtection } from "@/components/ContentProtection";
 
 function NotFoundComponent() {
   return (
@@ -132,7 +133,7 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <AuthProvider><LanguageProvider><PomodoroProvider><Outlet /></PomodoroProvider></LanguageProvider></AuthProvider>
+      <AuthProvider><LanguageProvider><PomodoroProvider><ContentProtection><Outlet /></ContentProtection></PomodoroProvider></LanguageProvider></AuthProvider>
     </QueryClientProvider>
   );
 }
