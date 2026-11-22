@@ -14,7 +14,7 @@ export function ContentProtection({ children }: { children: ReactNode }) {
     const onKey = (e: KeyboardEvent) => {
       const k = e.key.toLowerCase();
       const meta = e.ctrlKey || e.metaKey;
-      if (k === "printscreen" || (meta && e.shiftKey && ["s", "3", "4", "5"].includes(k)) || (meta && ["p", "s", "c", "u"].includes(k))) {
+      if (k === "printscreen" || (meta && e.shiftKey && ["s", "3", "4", "5"].includes(k)) || (meta && ["p", "s", "u"].includes(k))) {
         e.preventDefault();
         hide();
         if (k === "printscreen") void navigator.clipboard?.writeText("").catch(() => {});
@@ -33,8 +33,6 @@ export function ContentProtection({ children }: { children: ReactNode }) {
     window.addEventListener("keydown", onKey);
     window.addEventListener("keyup", onKey);
     document.addEventListener("contextmenu", block);
-    document.addEventListener("copy", block);
-    document.addEventListener("cut", block);
     document.addEventListener("dragstart", block);
     document.documentElement.classList.add("protected-content");
     return () => {
@@ -44,8 +42,6 @@ export function ContentProtection({ children }: { children: ReactNode }) {
       window.removeEventListener("keydown", onKey);
       window.removeEventListener("keyup", onKey);
       document.removeEventListener("contextmenu", block);
-      document.removeEventListener("copy", block);
-      document.removeEventListener("cut", block);
       document.removeEventListener("dragstart", block);
       document.documentElement.classList.remove("protected-content");
     };
@@ -56,7 +52,7 @@ export function ContentProtection({ children }: { children: ReactNode }) {
     <>
       <div style={hidden ? { filter: "blur(24px)" } : undefined}>{children}</div>
       {active && (
-        <div aria-hidden className="pointer-events-none fixed inset-0 z-[60] select-none overflow-hidden opacity-[0.07] print:hidden">
+        <div aria-hidden className="pointer-events-none fixed inset-0 z-[60] select-none overflow-hidden opacity-[0.1] print:hidden">
           <div className="flex h-[200%] w-[200%] -translate-x-1/4 -translate-y-1/4 -rotate-[25deg] flex-wrap content-start gap-x-24 gap-y-20 text-sm font-semibold text-foreground">
             {Array.from({ length: 120 }, (_, i) => <span key={i}>{mark} · Sabe Mais</span>)}
           </div>
