@@ -8,6 +8,7 @@ import { getSubjectStudy, type SubjectStudy } from "@/lib/study.functions";
 import { StudyState, useStudy } from "@/components/StudyGate";
 import { actions, useAppState } from "@/lib/store";
 import { ReinforcementView } from "@/components/ReinforcementView";
+import { useFeedback } from "@/components/FeedbackProvider";
 
 export const Route = createFileRoute("/materias/$slug")({
   validateSearch: (search: Record<string, unknown>): { year?: string; result?: string } => ({ ...(typeof search["year"] === "string" ? { year: search["year"] } : {}), ...(typeof search["result"] === "string" ? { result: search["result"] } : {}) }),
@@ -43,6 +44,7 @@ function SubjectPage() {
 
 function SubjectStudyView({ slug, data }: { slug: string; data: SubjectStudy }) {
   const subject = data.subject;
+  const { playAnswer } = useFeedback();
   const search = Route.useSearch();
   const state = useAppState();
   const availableYears = YEARS.filter((year) => (data.curriculum[year]?.length ?? 0) > 0);
@@ -218,6 +220,7 @@ function SubjectStudyView({ slug, data }: { slug: string; data: SubjectStudy }) 
     if (chosen !== null || !q) return;
     setChosen(i);
     const ok = i === q.answer;
+    playAnswer(ok ? "correct" : "wrong");
     if (ok) setScore((s) => s + 1);
     actions.answer(ok);
   }
@@ -605,17 +608,17 @@ function SubjectStudyView({ slug, data }: { slug: string; data: SubjectStudy }) 
                           key={o}
                           variant="outline"
                           onClick={() => pick(i)}
-                          className={`h-auto min-h-11 w-full justify-start whitespace-normal px-4 py-3 text-left text-sm ${state}`}
+                          className={`h-auto min-h-11 w-full justify-start whitespace-normal px-4 py-3 text-left text-sm ${state} ${chosen !== null && i === chosen ? (i === q.answer ? "quiz-answer-correct" : "quiz-answer-wrong") : ""}`}
                         >
                           {o}
                         </Button>
                       );
                     })}
                   </div>
-                  {chosen !== null && q.explanation && (
+                  {chosen !== null && (
                     <div className={chosen === q.answer ? "quiz-feedback-correct mt-4 rounded-xl border border-success/30 bg-success/10 p-4" : "quiz-feedback-wrong mt-4 rounded-xl border border-destructive/30 bg-destructive/10 p-4"}>
                       <p className="font-semibold text-foreground">{chosen === q.answer ? "✓ Resposta correta!" : "✕ Vamos entender o erro"}</p>
-                      <p className="mt-2 text-sm leading-6 text-muted-foreground">{q.explanation}</p>
+                      {q.explanation && <p className="mt-2 text-sm leading-6 text-muted-foreground">{q.explanation}</p>}
                     </div>
                   )}
                   {chosen !== null && (

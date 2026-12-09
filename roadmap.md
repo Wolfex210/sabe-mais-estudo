@@ -1,4 +1,5 @@
 # Conteúdo por ano
+- [ ] Adicionar efeitos de clique/toque e sons de acerto/erro com preferência ativada por padrão e controle para silenciar; verificar nos quizzes, simulados, desafios e matérias.
 - [x] Corrigir pesquisa: relevância real, total sem corte e abertura direta do conteúdo encontrado; resumo específico verificado em conta conectada.
 - [x] Adicionar primeira ampliação das nove matérias fundamentais: 27 explicações, 134 exercícios comentados e planilhas CSV; Matemática com 86 exercícios e download verificado. Não representa currículo completo de todos os anos.
 - [x] Adicionar troca entre 10 idiomas no perfil para assinantes, com preferência salva e navegação traduzida; inglês e persistência verificados. Aulas e demais textos permanecem em português.

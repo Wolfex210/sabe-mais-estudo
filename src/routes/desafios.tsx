@@ -5,6 +5,7 @@ import { challenges, dailyChallenge, type Challenge } from "@/lib/challenges";
 import { useAppState, actions, levelOf, LEVELS } from "@/lib/store";
 import { useAuth } from "@/lib/auth";
 import { usePlanAccess } from "@/lib/plan-access";
+import { useFeedback } from "@/components/FeedbackProvider";
 
 export const Route = createFileRoute("/desafios")({
   head: () => ({
@@ -160,6 +161,7 @@ function Desafios() {
 
 function ChallengeCard({ challenge, highlight = false, onInteraction, blocked = false }: { challenge: Challenge; highlight?: boolean; onInteraction: () => boolean; blocked?: boolean }) {
   const state = useAppState();
+  const { playAnswer } = useFeedback();
   const done = state.challenges.includes(challenge.id);
   const [chosen, setChosen] = useState<number | null>(null);
 
@@ -167,7 +169,9 @@ function ChallengeCard({ challenge, highlight = false, onInteraction, blocked = 
     if (chosen !== null || blocked) return;
     if (!onInteraction()) return;
     setChosen(i);
-    if (i === challenge.answer) actions.completeChallenge(challenge.id);
+    const correct = i === challenge.answer;
+    playAnswer(correct ? "correct" : "wrong");
+    if (correct) actions.completeChallenge(challenge.id);
   }
 
   return (
@@ -193,7 +197,7 @@ function ChallengeCard({ challenge, highlight = false, onInteraction, blocked = 
               type="button"
               onClick={() => pick(i)}
               disabled={chosen !== null || blocked}
-              className={`w-full rounded-xl border px-4 py-2.5 text-left text-sm transition-colors disabled:cursor-not-allowed disabled:opacity-60 ${cls}`}
+              className={`w-full rounded-xl border px-4 py-2.5 text-left text-sm transition-colors disabled:cursor-not-allowed disabled:opacity-60 ${cls} ${chosen !== null && i === chosen ? (i === challenge.answer ? "quiz-answer-correct" : "quiz-answer-wrong") : ""}`}
             >
               {o}
             </button>
@@ -201,7 +205,7 @@ function ChallengeCard({ challenge, highlight = false, onInteraction, blocked = 
         })}
       </div>
       {chosen !== null && (
-        <p className="mt-3 text-sm font-semibold">
+        <p className={`mt-3 text-sm font-semibold ${chosen === challenge.answer ? "quiz-feedback-correct" : "quiz-feedback-wrong"}`}>
           {chosen === challenge.answer ? "✅ Isso mesmo!" : "❌ Não foi dessa vez. Tente outro desafio."}
         </p>
       )}

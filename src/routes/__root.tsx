@@ -16,6 +16,7 @@ import { AuthProvider } from "@/lib/auth";
 import { LanguageProvider } from "@/components/LanguageProvider";
 import { PomodoroProvider } from "@/components/PomodoroProvider";
 import { ContentProtection } from "@/components/ContentProtection";
+import { FeedbackProvider } from "@/components/FeedbackProvider";
 
 function NotFoundComponent() {
   return (
@@ -133,7 +134,7 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <AuthProvider><LanguageProvider><PomodoroProvider><ContentProtection><Outlet /></ContentProtection></PomodoroProvider></LanguageProvider></AuthProvider>
+      <AuthProvider><FeedbackProvider><LanguageProvider><PomodoroProvider><ContentProtection><Outlet /></ContentProtection></PomodoroProvider></LanguageProvider></FeedbackProvider></AuthProvider>
     </QueryClientProvider>
   );
 }

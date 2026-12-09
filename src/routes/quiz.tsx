@@ -6,6 +6,7 @@ import { subjects } from "@/lib/catalog";
 import { getQuizBank } from "@/lib/study.functions";
 import { inlineStudyNotice, useStudy } from "@/components/StudyGate";
 import { actions } from "@/lib/store";
+import { useFeedback } from "@/components/FeedbackProvider";
 
 export const Route = createFileRoute("/quiz")({
   validateSearch: (search: Record<string, unknown>) => ({
@@ -38,6 +39,7 @@ const levels = [
 
 function QuizPage() {
   const search = Route.useSearch();
+  const { playAnswer } = useFeedback();
   const [slug, setSlug] = useState(search.subject ?? subjects[0]!.slug);
   const [level, setLevel] = useState<Question["level"]>(search.level ?? "facil");
   const [topic, setTopic] = useState(search.topic ?? "");
@@ -72,6 +74,7 @@ function QuizPage() {
     if (chosen !== null) return;
     setChosen(i);
     const ok = i === questions[index]!.answer;
+    playAnswer(ok ? "correct" : "wrong");
     if (ok) setScore((s) => s + 1);
     const question = questions[index];
     if (question) {

@@ -5,6 +5,7 @@ import { actions, useAppState } from "@/lib/store";
 import type { Question } from "@/lib/content";
 import { getSimuladoBank } from "@/lib/study.functions";
 import { inlineStudyNotice, useStudy } from "@/components/StudyGate";
+import { useFeedback } from "@/components/FeedbackProvider";
 
 export const Route = createFileRoute("/simulados")({ head: () => ({ meta: [{ title: "Simulados — Sabe Mais" }, { name: "description", content: "Treine com simulados cronometrados, explicações e relatório por matéria." }] }), component: Simulados });
 
@@ -12,6 +13,7 @@ type SimQ = Question & { subject: string; subjectName: string };
 type AnswerRecord = { q: string; ok: boolean; selected: string; expected: string; explanation: string; subjectName: string };
 function Simulados() {
   const s = useAppState();
+  const { playAnswer } = useFeedback();
   const [size, setSize] = useState(20);
   const [started, setStarted] = useState(false);
   const [index, setIndex] = useState(0);
@@ -57,6 +59,7 @@ function Simulados() {
     const q = questions[index];
     if (!q) return;
     const ok = i === q.answer;
+    playAnswer(ok ? "correct" : "wrong");
     if (ok) setCorrect(v => v + 1);
     setChosen(i);
     setAnswers(v => [...v, {
@@ -93,8 +96,8 @@ function Simulados() {
         <div className="flex flex-wrap items-center justify-between gap-3 text-xs font-semibold uppercase text-muted-foreground"><span>Questão {index + 1} de {questions.length}</span><span>{correct} acertos</span><span className={remaining < 60 ? "font-bold text-destructive" : ""}>Tempo: {mm}:{ss}</span></div>
         <div className="mt-3 h-2 rounded-full bg-secondary"><div className="h-2 rounded-full bg-primary transition-all" style={{ width: ((index / questions.length) * 100) + "%" }} /></div>
         <p className="mt-6 text-lg font-semibold">{questions[index]?.q}</p><p className="mt-2 text-xs text-muted-foreground">{questions[index]?.subjectName}</p>
-        <div className="mt-5 space-y-2">{questions[index]?.options.map((o,i)=><button type="button" key={o} disabled={chosen !== null} onClick={() => pick(i)} className={"w-full rounded-xl border p-3 text-left text-sm " + (chosen === null ? "border-border hover:border-primary" : i === questions[index]?.answer ? "border-success bg-success/10" : i === chosen ? "border-destructive bg-destructive/10" : "border-border opacity-60")}>{o}</button>)}</div>
-        {chosen !== null && <div className="mt-4 rounded-xl bg-secondary p-4 text-sm leading-6"><p className="font-bold">{chosen === questions[index]?.answer ? "✓ Resposta correta" : "✕ Revise este conceito"}</p><p className="mt-2"><strong>Explicação:</strong> {questions[index]?.explanation ?? "Revise o conceito relacionado a esta questão."}</p></div>}
+        <div className="mt-5 space-y-2">{questions[index]?.options.map((o,i)=><button type="button" key={o} disabled={chosen !== null} onClick={() => pick(i)} className={"w-full rounded-xl border p-3 text-left text-sm transition-colors " + (chosen === null ? "border-border hover:border-primary" : i === questions[index]?.answer ? "border-success bg-success/10" : i === chosen ? "border-destructive bg-destructive/10" : "border-border opacity-60") + (chosen !== null && i === chosen ? (i === questions[index]?.answer ? " quiz-answer-correct" : " quiz-answer-wrong") : "")}>{o}</button>)}</div>
+        {chosen !== null && <div className={(chosen === questions[index]?.answer ? "quiz-feedback-correct " : "quiz-feedback-wrong ") + "mt-4 rounded-xl bg-secondary p-4 text-sm leading-6"}><p className="font-bold">{chosen === questions[index]?.answer ? "✓ Resposta correta" : "✕ Revise este conceito"}</p><p className="mt-2"><strong>Explicação:</strong> {questions[index]?.explanation ?? "Revise o conceito relacionado a esta questão."}</p></div>}
         <div className="mt-5 flex flex-wrap gap-3"><button type="button" onClick={() => {setIndex(questions.length);setChosen(null);}} className="rounded-xl border border-border px-4 py-3 text-sm font-semibold">Encerrar simulado</button>{chosen !== null && <button type="button" onClick={next} className="ml-auto rounded-xl bg-primary px-5 py-3 text-sm font-semibold text-primary-foreground">{index + 1 === questions.length ? "Ver relatório" : "Próxima questão"}</button>}</div>
       </Card>}
       {finished && <Card>

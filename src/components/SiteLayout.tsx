@@ -12,6 +12,7 @@ import { Button } from "@/components/ui/button";
 import { usePlanAccess } from "@/lib/plan-access";
 
 import { useLanguage } from "@/components/LanguageProvider";
+import { SoundToggle } from "@/components/FeedbackProvider";
 
 const navGroups = [
   {
@@ -154,6 +155,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
           </Link>
 
           <div className="ml-auto flex items-center gap-2">
+            <SoundToggle />
             <Link
               to="/perfil"
               className="hidden rounded-lg border border-border px-3 py-2 text-xs font-semibold text-muted-foreground transition-colors hover:text-foreground sm:block"
@@ -209,7 +211,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
             </div>
           )}
 
-          <main className="min-h-[60vh]">{children}</main>
+          <main key={location.pathname} className="page-enter min-h-[60vh]">{children}</main>
 
           {accessLocked && (
             <div className="fixed inset-0 z-[100] flex items-center justify-center bg-background/95 px-4 backdrop-blur-sm">
@@ -280,7 +282,7 @@ export function Card({
   className?: string;
 }) {
   return (
-    <div className={`rounded-2xl border border-border bg-card p-6 shadow-soft transition-all duration-200 hover:-translate-y-1 hover:shadow-lift ${className}`}>
+    <div className={`rounded-2xl border border-border bg-card p-6 shadow-soft transition-[transform,box-shadow,border-color] duration-300 hover:-translate-y-1 hover:border-primary/20 hover:shadow-lift ${className}`}>
       {children}
     </div>
   );
