@@ -10,6 +10,7 @@ import {
 } from "react";
 import { Volume2, VolumeX } from "lucide-react";
 import { readSoundPreference, SOUND_STORAGE_KEY } from "@/lib/sound-preference";
+import { Button } from "@/components/ui/button";
 
 type AnswerKind = "correct" | "wrong";
 type FeedbackContextValue = {
@@ -151,8 +152,10 @@ export function SoundToggle() {
   const { soundEnabled, toggleSound } = useFeedback();
   const label = soundEnabled ? "Desativar sons de acerto e erro" : "Ativar sons de acerto e erro";
   return (
-    <button
+    <Button
       type="button"
+      variant="outline"
+      size="icon"
       onClick={toggleSound}
       aria-label={label}
       aria-pressed={soundEnabled}
@@ -161,6 +164,6 @@ export function SoundToggle() {
     >
       {soundEnabled ? <Volume2 className="h-4 w-4" /> : <VolumeX className="h-4 w-4" />}
       <span className="sr-only">{soundEnabled ? "Sons ativados" : "Sons desativados"}</span>
-    </button>
+    </Button>
   );
 }

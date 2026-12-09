@@ -19,3 +19,4 @@
 - Search entries carry stable section IDs and optional school-year parameters so search opens the exact authorized content; totals are computed before display pagination.
 - Keep reinforcement datasets server-loaded through the existing study authorization and export worksheets from authorized responses, so downloadable content does not bypass plan checks.
 - Store language preferences with account-scoped study progress and verify a paid subscription before saving through the language server function; navigation translations are static to avoid per-view AI charges.
+- Keep interaction and answer audio in the root feedback provider, with browser-only audio initialization, a saved mute preference and reduced-motion support; this keeps feedback consistent across study screens without changing authorization or scoring.

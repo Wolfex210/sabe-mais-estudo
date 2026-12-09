@@ -7,7 +7,7 @@ import { getSimuladoBank } from "@/lib/study.functions";
 import { inlineStudyNotice, useStudy } from "@/components/StudyGate";
 import { useFeedback } from "@/components/FeedbackProvider";
 
-export const Route = createFileRoute("/simulados")({ head: () => ({ meta: [{ title: "Simulados — Sabe Mais" }, { name: "description", content: "Treine com simulados cronometrados, explicações e relatório por matéria." }] }), component: Simulados });
+export const Route = createFileRoute("/simulados")({ head: () => ({ meta: [{ title: "Simulados — Sabe Mais" }, { name: "description", content: "Treine com simulados cronometrados, explicações e relatório por matéria." }, { property: "og:title", content: "Simulados — Sabe Mais" }, { property: "og:description", content: "Treine com simulados cronometrados, explicações e relatório por matéria." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }] }), component: Simulados });
 
 type SimQ = Question & { subject: string; subjectName: string };
 type AnswerRecord = { q: string; ok: boolean; selected: string; expected: string; explanation: string; subjectName: string };
