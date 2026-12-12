@@ -21,3 +21,4 @@
 - Store language preferences with account-scoped study progress and verify a paid subscription before saving through the language server function; navigation translations are static to avoid per-view AI charges.
 - Keep interaction and answer audio in the root feedback provider, with browser-only audio initialization, a saved mute preference and reduced-motion support; this keeps feedback consistent across study screens without changing authorization or scoring.
 - Keep visual accessibility preferences in the root provider and export offline study packs only from authorized study responses as self-contained files without personal data; never cache authenticated responses in the service worker.
+- Resolve reading voices with a client-safe Portuguese female-voice ranking and sentence-based chunks; device voice availability must be disclosed rather than promising a specific voice on every browser.

@@ -1,11 +1,19 @@
 import { useEffect, useRef, useState } from "react";
 import { Square, Volume2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { isPortugueseFemaleVoice, readingVoiceSettings, selectReadingVoice, splitReadingText } from "@/lib/reading-voice";
 
 export function ReadAloudButton({ text, label = "Ouvir este conteúdo" }: { text: string; label?: string }) {
   const [speaking, setSpeaking] = useState(false);
   const [message, setMessage] = useState("");
+  const [voiceNotice, setVoiceNotice] = useState("");
   const activeRef = useRef(false);
+
+  useEffect(() => {
+    if (!("speechSynthesis" in window)) return;
+    // Trigger voice loading early; some browsers populate the list asynchronously.
+    window.speechSynthesis.getVoices();
+  }, []);
 
   useEffect(() => () => {
     activeRef.current = false;
@@ -28,8 +36,8 @@ export function ReadAloudButton({ text, label = "Ouvir este conteúdo" }: { text
       stop();
       return;
     }
-    const cleanText = text.replace(/\s+/g, " ").trim();
-    if (!cleanText) {
+    const chunks = splitReadingText(text);
+    if (!chunks.length) {
       setMessage("Não há texto para ler.");
       return;
     }
@@ -37,7 +45,6 @@ export function ReadAloudButton({ text, label = "Ouvir este conteúdo" }: { text
     activeRef.current = true;
     setSpeaking(true);
     setMessage("Leitura iniciada.");
-    const chunks = cleanText.match(/[\s\S]{1,1600}(?:\s|$)/g) ?? [cleanText];
     const speakChunk = (index: number) => {
       const chunk = chunks[index];
       if (!activeRef.current || !chunk) {
@@ -49,11 +56,11 @@ export function ReadAloudButton({ text, label = "Ouvir este conteúdo" }: { text
         return;
       }
       const utterance = new SpeechSynthesisUtterance(chunk.trim());
-      utterance.lang = "pt-BR";
-      utterance.rate = 0.95;
-      utterance.pitch = 1;
-      const voice = window.speechSynthesis.getVoices().find((item) => item.lang.toLowerCase().startsWith("pt"));
+      const voice = selectReadingVoice(window.speechSynthesis.getVoices());
+      utterance.lang = voice?.lang ?? "pt-BR";
+      Object.assign(utterance, readingVoiceSettings);
       if (voice) utterance.voice = voice;
+      setVoiceNotice(voice && isPortugueseFemaleVoice(voice) ? "" : "A voz feminina depende das vozes disponíveis no seu aparelho. Usando a voz disponível.");
       utterance.onend = () => speakChunk(index + 1);
       utterance.onerror = () => {
         if (!activeRef.current) return;
@@ -73,6 +80,7 @@ export function ReadAloudButton({ text, label = "Ouvir este conteúdo" }: { text
         {speaking ? "Parar leitura" : label}
       </Button>
       <span className="sr-only" role="status" aria-live="polite">{message}</span>
+      {voiceNotice && <span className="text-xs text-muted-foreground" role="status">{voiceNotice}</span>}
       {message && !speaking && <span className="text-xs text-muted-foreground" aria-hidden="true">{message}</span>}
     </div>
   );
