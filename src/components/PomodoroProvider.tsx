@@ -2,6 +2,7 @@ import { createContext, useContext, useEffect, useRef, useState, type ReactNode 
 import { Button } from "@/components/ui/button";
 import { actions } from "@/lib/store";
 import { advancePomodoro, initialPomodoro, resetPomodoro, type PomodoroState, type PomodoroConfig } from "@/lib/pomodoro";
+import { readSoundPreference, SOUND_STORAGE_KEY } from "@/lib/sound-preference";
 
 type TimerContext = {
   state: PomodoroState; toggle: () => void; reset: () => void; endSession: () => void;
@@ -24,6 +25,7 @@ export function PomodoroProvider({ children }: { children: ReactNode }) {
   function update(next: PomodoroState) { current.current = next; setState(next); }
   function stopSound() { if (sound.current && audio.current) sound.current.gain.setTargetAtTime(0, audio.current.currentTime, 0.1); }
   function playNature() {
+    try { if (!readSoundPreference(window.localStorage.getItem(SOUND_STORAGE_KEY))) return; } catch { /* Mantém o padrão sonoro ativado. */ }
     const ctx = audio.current;
     if (!ctx || ctx.state !== "running") return;
     stopSound();

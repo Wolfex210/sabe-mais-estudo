@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { SiteLayout, PageHeader, Card } from "@/components/SiteLayout";
 import { actions, useAppState } from "@/lib/store";
@@ -50,12 +50,12 @@ function PlanoEstudos() {
     <div className="mx-auto grid w-full max-w-6xl gap-6 px-4 py-10 lg:grid-cols-[1fr_1fr]">
       <Card>
         <h2 className="text-xl font-bold">Configure sua rotina</h2>
-        <label className="mt-5 block text-sm font-semibold">Quanto tempo por dia?</label>
-        <select value={minutes} onChange={e => {setMinutes(Number(e.target.value));setSaved(false);}} className="mt-2 w-full rounded-xl border border-border bg-background p-3">{[30,45,60,90,120].map(x => <option key={x} value={x}>{x} minutos</option>)}</select>
-        <label className="mt-5 block text-sm font-semibold">Seu objetivo</label>
-        <input value={goal} maxLength={120} onChange={e => {setGoal(e.target.value);setSaved(false);}} className="mt-2 w-full rounded-xl border border-border bg-background p-3" placeholder="Ex.: preparar-me para o ENEM" />
-        <label className="mt-5 block text-sm font-semibold">Como distribuir as matérias?</label>
-        <select value={priority} onChange={e => setPriority(e.target.value as "weak" | "balanced")} className="mt-2 w-full rounded-xl border border-border bg-background p-3">
+        <label htmlFor="daily-minutes" className="mt-5 block text-sm font-semibold">Quanto tempo por dia?</label>
+        <select id="daily-minutes" value={minutes} onChange={e => {setMinutes(Number(e.target.value));setSaved(false);}} className="mt-2 w-full rounded-xl border border-border bg-background p-3">{[30,45,60,90,120].map(x => <option key={x} value={x}>{x} minutos</option>)}</select>
+        <label htmlFor="study-goal" className="mt-5 block text-sm font-semibold">Seu objetivo</label>
+        <input id="study-goal" value={goal} maxLength={120} onChange={e => {setGoal(e.target.value);setSaved(false);}} className="mt-2 w-full rounded-xl border border-border bg-background p-3" placeholder="Ex.: preparar-me para o ENEM" />
+        <label htmlFor="study-priority" className="mt-5 block text-sm font-semibold">Como distribuir as matérias?</label>
+        <select id="study-priority" value={priority} onChange={e => setPriority(e.target.value as "weak" | "balanced")} className="mt-2 w-full rounded-xl border border-border bg-background p-3">
           <option value="weak">Priorizar matérias com menor aproveitamento</option>
           <option value="balanced">Distribuição equilibrada</option>
         </select>
@@ -67,13 +67,19 @@ function PlanoEstudos() {
         {saved && <p role="status" className="mt-3 text-sm font-medium text-primary">Plano salvo com sucesso.</p>}
       </Card>
       <div className="space-y-5">
+        {ranked[0] && <Card className="border-primary/30 bg-primary/5">
+          <p className="text-xs font-bold uppercase tracking-wide text-primary">Próxima sessão recomendada</p>
+          <h2 className="mt-2 text-xl font-bold">Comece por {subjects.find((subject) => subject.slug === ranked[0])?.name ?? ranked[0]}</h2>
+          <p className="mt-2 text-sm leading-6 text-muted-foreground">Reserve {each} minutos: revise os pré-requisitos, estude uma unidade, faça os exercícios sem consultar o gabarito e registre o que precisa revisar.</p>
+          <Link to="/materias/$slug" params={{ slug: ranked[0] }} className="mt-4 inline-flex min-h-11 items-center rounded-xl bg-primary px-4 py-2 text-sm font-semibold text-primary-foreground">Abrir próxima matéria →</Link>
+        </Card>}
         <Card>
           <h2 className="text-xl font-bold">📅 Sua rotina semanal</h2>
           <p className="mt-2 text-sm text-muted-foreground">Objetivo: {goal || "Defina um objetivo para seus estudos."}</p>
           <div className="mt-4 space-y-3">
             {weekly.map(({day,subjects:daySubjects})=><div key={day} className="rounded-xl border border-border p-4">
               <div className="flex items-center justify-between gap-3"><h3 className="font-semibold">{day}</h3><span className="text-xs text-muted-foreground">{daySubjects.length ? minutes : 0} min</span></div>
-              {daySubjects.length ? <div className="mt-3 space-y-2">{daySubjects.map(slug=>{const sub=subjects.find(x=>x.slug===slug);const results=s.quizHistory.filter(q=>q.subject===slug);const total=results.reduce((n,q)=>n+q.total,0);const correct=results.reduce((n,q)=>n+q.correct,0);return <div key={slug} className="flex flex-wrap items-center justify-between gap-2 text-sm"><span>{sub?.emoji} {sub?.name ?? slug}</span><span className="text-muted-foreground">{Math.max(5,Math.floor(minutes/daySubjects.length))} min{total ? " · "+Math.round(correct/total*100)+"% nos quizzes" : " · faça um quiz diagnóstico"}</span></div>})}</div> : <p className="mt-2 text-sm text-muted-foreground">Escolha matérias para montar a rotina.</p>}
+              {daySubjects.length ? <div className="mt-3 space-y-2">{daySubjects.map(slug=>{const sub=subjects.find(x=>x.slug===slug);const results=s.quizHistory.filter(q=>q.subject===slug);const total=results.reduce((n,q)=>n+q.total,0);const correct=results.reduce((n,q)=>n+q.correct,0);return <div key={slug} className="flex flex-wrap items-center justify-between gap-2 text-sm"><Link to="/materias/$slug" params={{slug}} className="min-h-11 py-3 font-semibold text-primary hover:underline">{sub?.emoji} {sub?.name ?? slug}</Link><span className="text-muted-foreground">{Math.max(5,Math.floor(minutes/daySubjects.length))} min{total ? " · "+Math.round(correct/total*100)+"% nos quizzes" : " · faça um quiz diagnóstico"}</span></div>})}</div> : <p className="mt-2 text-sm text-muted-foreground">Escolha matérias para montar a rotina.</p>}
             </div>)}
           </div>
         </Card>

@@ -145,6 +145,58 @@
     background-color: var(--color-background);
     color: var(--color-foreground);
   }
+
+  :focus-visible {
+    outline: 3px solid var(--ring);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--primary) 24%, transparent);
+  }
+}
+
+html[data-contrast="high"] {
+  --foreground: oklch(0.12 0.025 258);
+  --card-foreground: oklch(0.12 0.025 258);
+  --muted-foreground: oklch(0.34 0.035 256);
+  --secondary-foreground: oklch(0.18 0.035 258);
+  --border: oklch(0.55 0.04 250);
+  --input: oklch(0.5 0.04 250);
+}
+
+.skip-link {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 200;
+  translate: 0 -180%;
+  border-radius: 0.75rem;
+  background: var(--primary);
+  color: var(--primary-foreground);
+  padding: 0.75rem 1rem;
+  font-weight: 700;
+}
+
+.skip-link:focus {
+  translate: 0 0;
+}
+
+html[data-motion="reduce"] *,
+html[data-motion="reduce"] *::before,
+html[data-motion="reduce"] *::after {
+  scroll-behavior: auto !important;
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
 
 /* Utilitários próprios do Sabe Mais */
@@ -300,4 +352,7 @@
   .sabe-tap-ripple { display: none; }
 }
 
-@media print { .protected-content body { display: none !important; } }
+@media print {
+  .protected-content body { display: none !important; }
+  .no-print { display: none !important; }
+}

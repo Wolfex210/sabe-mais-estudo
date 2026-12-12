@@ -60,7 +60,7 @@ export function FeedbackProvider({ children }: { children: ReactNode }) {
       element.classList.add("sabe-interaction-pop");
       window.setTimeout(() => element.classList.remove("sabe-interaction-pop"), 320);
 
-      if (reduceMotion.matches) return;
+      if (reduceMotion.matches || document.documentElement.dataset["motion"] === "reduce") return;
       const ripple = document.createElement("span");
       ripple.className = "sabe-tap-ripple";
       ripple.setAttribute("aria-hidden", "true");
@@ -184,7 +184,7 @@ export function SoundToggle() {
       aria-label={label}
       aria-pressed={soundEnabled}
       title={soundEnabled ? "Sons ativados" : "Sons desativados"}
-      className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-border bg-background text-muted-foreground transition-colors hover:border-primary/30 hover:bg-primary/5 hover:text-primary"
+      className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border border-border bg-background text-muted-foreground transition-colors hover:border-primary/30 hover:bg-primary/5 hover:text-primary"
     >
       {soundEnabled ? <Volume2 className="h-4 w-4" /> : <VolumeX className="h-4 w-4" />}
       <span className="sr-only">{soundEnabled ? "Sons ativados" : "Sons desativados"}</span>

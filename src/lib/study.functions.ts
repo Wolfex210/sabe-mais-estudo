@@ -6,6 +6,7 @@ import type { FacultyCourse } from "@/lib/faculty";
 import type { Year } from "@/lib/years";
 import type { PlanId } from "@/lib/stripe-plans";
 import type { Reinforcement } from "@/lib/reinforcement";
+import type { LearningUnit } from "@/lib/learning-content";
 
 /**
  * Conteúdo de estudo protegido: só sai do servidor depois de conferir login e plano.
@@ -23,6 +24,7 @@ async function access(context: { supabase: Parameters<typeof import("@/lib/study
 
 export type SubjectTopic = { title: string; text: string; hasLesson: boolean };
 export type SubjectStudy = {
+  learningUnits: readonly LearningUnit[];
   reinforcement: Reinforcement | null;
   worksheet: string[][];
   subject: Subject;
@@ -45,10 +47,13 @@ export const getSubjectStudy = createServerFn({ method: "POST" })
     const { curriculum, YEARS } = await import("@/lib/curriculum");
     const { getTopics } = await import("@/lib/lessons");
     const { getReinforcement, worksheetRows } = await import("@/lib/reinforcement");
+    const { getLearningUnits } = await import("@/lib/learning-content");
+    const learningUnits = getLearningUnits(data.slug);
     const reinforcement = getReinforcement(data.slug);
     const topics: SubjectStudy["topics"] = {};
     for (const year of YEARS) topics[year] = getTopics(data.slug, year).map((t) => ({ title: t.title, text: t.text, hasLesson: !!t.lesson }));
     return { status: "ok", data: {
+      learningUnits,
       reinforcement, worksheet: reinforcement ? worksheetRows(reinforcement) : [],
       subject, deep: content.getDeepStudy(data.slug), exam: content.getExamPrep(data.slug),
       help: content.getStudyHelpLines(data.slug), curriculum: curriculum[data.slug] ?? {}, topics,
@@ -100,7 +105,7 @@ export const getSimuladoBank = createServerFn({ method: "POST" })
     return { status: "ok", data: allowed.flatMap((s) => s.questions.map((q) => ({ ...q, subject: s.slug, subjectName: s.name }))) };
   });
 
-export type SearchEntry = { id: string; title: string; detail: string; slug: string; year: string; kind: "Matéria" | "Assunto" | "Resumo" | "Exercício" | "Quiz" | "Aula"; searchable: string };
+export type SearchEntry = { id: string; title: string; detail: string; slug: string; year: string; kind: "Matéria" | "Assunto" | "Resumo" | "Exercício" | "Quiz" | "Aula" | "Trilha"; searchable: string };
 
 export const getSearchIndex = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
@@ -109,8 +114,10 @@ export const getSearchIndex = createServerFn({ method: "POST" })
     const { getReinforcement } = await import("@/lib/reinforcement");
     const { curriculum, YEARS, YEAR_LABEL, parseTopic } = await import("@/lib/curriculum");
     const { lessons } = await import("@/lib/lessons");
+    const { getLearningUnits } = await import("@/lib/learning-content");
     const { mod, access: a } = await access(context);
     return subjects.filter((s) => mod.canOpenSubject(a, s.slug)).flatMap((s): SearchEntry[] => [
+      ...getLearningUnits(s.slug).map((unit) => ({ id: `learning-unit-${unit.id}`, title: unit.title, detail: `${s.name} · Trilha guiada`, slug: s.slug, year: "", kind: "Trilha" as const, searchable: `${unit.title} ${s.name} ${unit.stage} ${unit.objectives.join(" ")} ${unit.prerequisites.join(" ")} ${unit.explanation}` })),
       ...(getReinforcement(s.slug)?.topicos ?? []).map((topic, index) => ({ id: `reinforcement-topic-${index}`, title: topic.titulo, detail: `${s.name} · Reforço`, slug: s.slug, year: "", kind: "Resumo" as const, searchable: `${topic.titulo} ${s.name} ${topic.explicacao}` })),
       ...(getReinforcement(s.slug)?.exercicios ?? []).map(ex => ({ id: `reinforcement-exercise-${ex.n}`, title: ex.enunciado, detail: `${s.name} · ${ex.tipo}`, slug: s.slug, year: "", kind: "Exercício" as const, searchable: `${ex.enunciado} ${s.name}` })),
       ...YEARS.flatMap((y) => (curriculum[s.slug]?.[y] ?? []).map((item, index) => {

@@ -64,7 +64,7 @@ function Pesquisa() {
           ) : (
             <div className="mt-5 flex flex-wrap items-center gap-2">
               <span className="mr-1 text-xs font-semibold text-muted-foreground">Filtrar:</span>
-              {["Todos", "Matéria", "Assunto", "Aula", "Resumo", "Exercício", "Quiz"].map((kind) => <button key={kind} type="button" onClick={() => setSelectedKind(kind)} className={`rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors ${selectedKind === kind ? "border-primary bg-primary text-primary-foreground" : "border-border text-muted-foreground hover:text-foreground"}`}>{kind}</button>)}
+              {["Todos", "Matéria", "Assunto", "Aula", "Trilha", "Resumo", "Exercício", "Quiz"].map((kind) => <button key={kind} type="button" onClick={() => setSelectedKind(kind)} className={`rounded-full border px-3 py-1.5 text-xs font-semibold transition-colors ${selectedKind === kind ? "border-primary bg-primary text-primary-foreground" : "border-border text-muted-foreground hover:text-foreground"}`}>{kind}</button>)}
             </div>
           )}
         </div>

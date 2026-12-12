@@ -6,6 +6,7 @@ import { useAppState, actions, levelOf, LEVELS } from "@/lib/store";
 import { useAuth } from "@/lib/auth";
 import { usePlanAccess } from "@/lib/plan-access";
 import { useFeedback } from "@/components/FeedbackProvider";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 
 export const Route = createFileRoute("/desafios")({
   head: () => ({
@@ -143,18 +144,14 @@ function Desafios() {
         <div className="mt-12"><AdSlot /></div>
       </div>
 
-      {showPaywall && !hasPaidPlan && (
-        <div className="fixed inset-0 z-[110] flex items-center justify-center bg-background/90 px-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="gamification-paywall-title">
-          <div className="w-full max-w-lg rounded-3xl border border-border bg-card p-7 text-center shadow-lift sm:p-9">
-            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-primary/10 text-3xl">🏆</div>
-            <p className="mt-4 text-xs font-extrabold uppercase tracking-widest text-primary">Limite diário atingido</p>
-            <h2 id="gamification-paywall-title" className="mt-2 text-2xl font-extrabold text-foreground">Você usou suas 5 interações grátis de hoje</h2>
-            <p className="mt-3 text-sm text-muted-foreground">Assine um plano do Sabe Mais para continuar participando dos desafios e usando a gamificação sem esse limite. Sua cota gratuita volta amanhã.</p>
-            <Link to="/planos" className="mt-6 inline-flex w-full items-center justify-center rounded-xl bg-primary px-5 py-3 font-semibold text-primary-foreground hover:opacity-90">Ver planos e continuar</Link>
-            <button type="button" onClick={() => setShowPaywall(false)} className="mt-3 w-full rounded-xl border border-border px-5 py-3 text-sm font-semibold text-foreground hover:bg-secondary">Voltar amanhã</button>
-          </div>
-        </div>
-      )}
+      <Dialog open={showPaywall && !hasPaidPlan} onOpenChange={setShowPaywall}>
+        <DialogContent className="text-center">
+          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-primary/10 text-3xl" aria-hidden="true">🏆</div>
+          <DialogHeader><p className="text-xs font-extrabold uppercase tracking-widest text-primary">Limite diário atingido</p><DialogTitle className="text-center text-2xl">Você usou suas 5 interações grátis de hoje</DialogTitle><DialogDescription>Assine um plano do Sabe Mais para continuar participando dos desafios e usando a gamificação sem esse limite. Sua cota gratuita volta amanhã.</DialogDescription></DialogHeader>
+          <Link to="/planos" className="mt-2 inline-flex min-h-11 w-full items-center justify-center rounded-xl bg-primary px-5 py-3 font-semibold text-primary-foreground hover:opacity-90">Ver planos e continuar</Link>
+          <button type="button" onClick={() => setShowPaywall(false)} className="min-h-11 w-full rounded-xl border border-border px-5 py-3 text-sm font-semibold text-foreground hover:bg-secondary">Voltar amanhã</button>
+        </DialogContent>
+      </Dialog>
     </SiteLayout>
   );
 }

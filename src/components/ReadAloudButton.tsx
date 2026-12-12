@@ -1,0 +1,79 @@
+import { useEffect, useRef, useState } from "react";
+import { Square, Volume2 } from "lucide-react";
+import { Button } from "@/components/ui/button";
+
+export function ReadAloudButton({ text, label = "Ouvir este conteúdo" }: { text: string; label?: string }) {
+  const [speaking, setSpeaking] = useState(false);
+  const [message, setMessage] = useState("");
+  const activeRef = useRef(false);
+
+  useEffect(() => () => {
+    activeRef.current = false;
+    if (typeof window !== "undefined" && "speechSynthesis" in window) window.speechSynthesis.cancel();
+  }, []);
+
+  function stop() {
+    activeRef.current = false;
+    window.speechSynthesis.cancel();
+    setSpeaking(false);
+    setMessage("Leitura interrompida.");
+  }
+
+  function speak() {
+    if (!("speechSynthesis" in window) || typeof SpeechSynthesisUtterance === "undefined") {
+      setMessage("A leitura em voz alta não está disponível neste navegador.");
+      return;
+    }
+    if (speaking) {
+      stop();
+      return;
+    }
+    const cleanText = text.replace(/\s+/g, " ").trim();
+    if (!cleanText) {
+      setMessage("Não há texto para ler.");
+      return;
+    }
+    window.speechSynthesis.cancel();
+    activeRef.current = true;
+    setSpeaking(true);
+    setMessage("Leitura iniciada.");
+    const chunks = cleanText.match(/[\s\S]{1,1600}(?:\s|$)/g) ?? [cleanText];
+    const speakChunk = (index: number) => {
+      const chunk = chunks[index];
+      if (!activeRef.current || !chunk) {
+        if (activeRef.current) {
+          activeRef.current = false;
+          setSpeaking(false);
+          setMessage("Leitura concluída.");
+        }
+        return;
+      }
+      const utterance = new SpeechSynthesisUtterance(chunk.trim());
+      utterance.lang = "pt-BR";
+      utterance.rate = 0.95;
+      utterance.pitch = 1;
+      const voice = window.speechSynthesis.getVoices().find((item) => item.lang.toLowerCase().startsWith("pt"));
+      if (voice) utterance.voice = voice;
+      utterance.onend = () => speakChunk(index + 1);
+      utterance.onerror = () => {
+        if (!activeRef.current) return;
+        activeRef.current = false;
+        setSpeaking(false);
+        setMessage("Não foi possível concluir a leitura. Tente novamente.");
+      };
+      window.speechSynthesis.speak(utterance);
+    };
+    speakChunk(0);
+  }
+
+  return (
+    <div className="inline-flex flex-wrap items-center gap-2">
+      <Button type="button" variant="outline" onClick={speak} aria-pressed={speaking} data-no-click-sound>
+        {speaking ? <Square className="mr-2 h-4 w-4" aria-hidden="true" /> : <Volume2 className="mr-2 h-4 w-4" aria-hidden="true" />}
+        {speaking ? "Parar leitura" : label}
+      </Button>
+      <span className="sr-only" role="status" aria-live="polite">{message}</span>
+      {message && !speaking && <span className="text-xs text-muted-foreground" aria-hidden="true">{message}</span>}
+    </div>
+  );
+}

@@ -14,6 +14,43 @@ export type Database = {
   }
   public: {
     Tables: {
+      content_reports: {
+        Row: {
+          category: string
+          content_id: string
+          created_at: string
+          id: string
+          message: string
+          page_path: string
+          status: string
+          subject_slug: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          category: string
+          content_id: string
+          created_at?: string
+          id?: string
+          message: string
+          page_path: string
+          status?: string
+          subject_slug: string
+          user_id: string
+        }
+        Update: {
+          category?: string
+          content_id?: string
+          created_at?: string
+          id?: string
+          message?: string
+          page_path?: string
+          status?: string
+          subject_slug?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       registration_payments: {
         Row: {
           amount_cents: number
@@ -28,6 +65,7 @@ export type Database = {
           status: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           amount_cents?: number
           created_at?: string
@@ -65,6 +103,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           avatar?: string | null
           created_at?: string
@@ -86,19 +125,20 @@ export type Database = {
       student_study_data: {
         Row: {
           created_at: string
-          progress: Json
+          progress: NonNullable<Json>
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
-          progress?: Json
+          progress?: NonNullable<Json>
           updated_at?: string
           user_id: string
         }
         Update: {
           created_at?: string
-          progress?: Json
+          progress?: NonNullable<Json>
           updated_at?: string
           user_id?: string
         }
@@ -120,6 +160,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           cancel_at_period_end?: boolean
           created_at?: string

@@ -9,5 +9,6 @@ export function LanguageProvider({children}:{children:ReactNode}) {
  const progress = useAppState();
  const [code,setCode] = useState<LanguageCode>('pt');
  useEffect(()=>{const saved=progress.language;setCode(isLanguageCode(saved)?saved:'pt');},[user?.id,progress.language]);
+ useEffect(()=>{document.documentElement.lang=code==='pt'?'pt-BR':code;},[code]);
  return <Context.Provider value={{code,setCode,t:(text)=>translateLabel(text,code)}}>{children}</Context.Provider>;
 }

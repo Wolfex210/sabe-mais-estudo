@@ -44,11 +44,10 @@ function Materias() {
         subtitle={plan === "basico" ? "Plano Básico: 25 matérias disponíveis. Faça upgrade para ampliar o catálogo." : plan === "medio" ? "Plano Médio: 60 matérias disponíveis. O Master libera o catálogo completo." : "Comece pelas matérias fundamentais ou explore o catálogo completo."}
       />
       <div className="mx-auto w-full max-w-6xl px-4 py-12">
-        <div className="mb-6 flex flex-wrap gap-3" role="tablist" aria-label="Categorias de matérias">
+        <div className="mb-6 flex flex-wrap gap-3" role="group" aria-label="Categorias de matérias">
           <button
             type="button"
-            role="tab"
-            aria-selected={category === "fundamentais"}
+            aria-pressed={category === "fundamentais"}
             onClick={() => setCategory("fundamentais")}
             className={`rounded-full border px-5 py-2.5 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${category === "fundamentais" ? "border-primary bg-primary text-primary-foreground" : "border-border bg-card text-foreground hover:bg-muted"}`}
           >
@@ -56,8 +55,7 @@ function Materias() {
           </button>
           <button
             type="button"
-            role="tab"
-            aria-selected={category === "todas"}
+            aria-pressed={category === "todas"}
             onClick={() => setCategory("todas")}
             className={`rounded-full border px-5 py-2.5 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${category === "todas" ? "border-primary bg-primary text-primary-foreground" : "border-border bg-card text-foreground hover:bg-muted"}`}
           >

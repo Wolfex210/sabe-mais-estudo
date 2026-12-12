@@ -1,3 +1,12 @@
+# Melhorias de acessibilidade, conteúdo e confiança
+- [x] Ampliar as nove matérias fundamentais com primeira etapa de 18 trilhas, pré-requisitos, exemplos, 72 exercícios progressivos e fontes; não representa currículo completo.
+- [x] Adicionar ajustes de letra e contraste, navegação por teclado e leitura em voz alta com a voz disponível no aparelho.
+- [x] Oferecer controle de movimento, manter seleção/cópia e preservar o controle de sons.
+- [x] Disponibilizar material autorizado para baixar e estudar sem internet, com aviso de conexão.
+- [x] Mostrar pré-requisitos, sequência recomendada e próximo passo em cada trilha.
+- [x] Exibir atualização e fontes, receber avisos de erros por conta e publicar o suporte dextermini205@gmail.com.
+- [x] Verificar regras, 167 testes, fluxo autenticado, pesquisa direta, download offline, celular, teclado e texto ampliado.
+
 # Conteúdo por ano
 - [x] Adicionar som discreto de clique às abas e controles, respeitando o botão de silêncio; cadastro gratuito, painel autenticado sem pagamento e redirecionamento da antiga cobrança verificados, sem alterar os planos.
 - [x] Adicionar efeitos de clique/toque e sons de acerto/erro ativados por padrão, com controle para silenciar; quiz e simulado reais, desafio, persistência do silêncio, celular e movimento reduzido verificados.

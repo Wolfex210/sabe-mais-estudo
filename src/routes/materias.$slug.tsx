@@ -9,6 +9,8 @@ import { StudyState, useStudy } from "@/components/StudyGate";
 import { actions, useAppState } from "@/lib/store";
 import { ReinforcementView } from "@/components/ReinforcementView";
 import { useFeedback } from "@/components/FeedbackProvider";
+import { LearningPathView } from "@/components/LearningPathView";
+import { ReadAloudButton } from "@/components/ReadAloudButton";
 
 export const Route = createFileRoute("/materias/$slug")({
   validateSearch: (search: Record<string, unknown>): { year?: string; result?: string } => ({ ...(typeof search["year"] === "string" ? { year: search["year"] } : {}), ...(typeof search["result"] === "string" ? { result: search["result"] } : {}) }),
@@ -216,6 +218,12 @@ function SubjectStudyView({ slug, data }: { slug: string; data: SubjectStudy }) 
   const deepStudy = data.deep;
   const finished = qIndex >= subject.questions.length || !q;
 
+  function selectStudyPage(index: number, moveFocus = false) {
+    const bounded = Math.max(0, Math.min(subject.studyPages.length - 1, index));
+    setStudyPage(bounded);
+    if (moveFocus) window.requestAnimationFrame(() => document.getElementById(`study-tab-${bounded}`)?.focus());
+  }
+
   function pick(i: number) {
     if (chosen !== null || !q) return;
     setChosen(i);
@@ -282,6 +290,8 @@ function SubjectStudyView({ slug, data }: { slug: string; data: SubjectStudy }) 
             )}
           </section>
 
+          {data.learningUnits.length > 0 && <LearningPathView slug={slug} subjectName={subject.name} units={data.learningUnits} selectedId={search.result?.startsWith("learning-unit-") ? search.result.slice(14) : undefined} />}
+
           <section aria-labelledby="study-pages-heading">
             <div className="flex flex-wrap items-end justify-between gap-3">
               <div>
@@ -297,9 +307,18 @@ function SubjectStudyView({ slug, data }: { slug: string; data: SubjectStudy }) 
               {subject.studyPages.map((page, i) => (
                 <button
                   key={page.title}
+                  id={`study-tab-${i}`}
                   role="tab"
                   aria-selected={i === studyPage}
-                  onClick={() => setStudyPage(i)}
+                  aria-controls="study-page-panel"
+                  tabIndex={i === studyPage ? 0 : -1}
+                  onClick={() => selectStudyPage(i)}
+                  onKeyDown={(event) => {
+                    if (event.key === "ArrowRight") { event.preventDefault(); selectStudyPage((i + 1) % subject.studyPages.length, true); }
+                    if (event.key === "ArrowLeft") { event.preventDefault(); selectStudyPage((i - 1 + subject.studyPages.length) % subject.studyPages.length, true); }
+                    if (event.key === "Home") { event.preventDefault(); selectStudyPage(0, true); }
+                    if (event.key === "End") { event.preventDefault(); selectStudyPage(subject.studyPages.length - 1, true); }
+                  }}
                   className={`group overflow-hidden rounded-xl border text-left transition-all ${i === studyPage ? "border-primary bg-primary/10 shadow-soft ring-2 ring-primary/20" : "border-border bg-card hover:border-primary/50"}`}
                 >
                   <img
@@ -316,6 +335,7 @@ function SubjectStudyView({ slug, data }: { slug: string; data: SubjectStudy }) 
               ))}
             </div>
 
+            <div id="study-page-panel" role="tabpanel" aria-labelledby={`study-tab-${studyPage}`}>
             <Card className="mt-4 overflow-hidden">
               <img
                 src={studyImages[studyPage % studyImages.length]}
@@ -335,6 +355,8 @@ function SubjectStudyView({ slug, data }: { slug: string; data: SubjectStudy }) 
                   ))}
                 </div>
 
+                <div className="mt-4"><ReadAloudButton text={`${subject.studyPages[studyPage]?.title ?? subject.name}. ${subject.studyPages[studyPage]?.text ?? ""}. Tópicos: ${(subject.studyPages[studyPage]?.topics ?? []).join(", ")}`} /></div>
+
                 <div className="mt-5 rounded-xl border border-primary/20 bg-primary/5 p-4">
                   <p className="text-sm font-semibold text-foreground">🎯 Como estudar esta parte</p>
                   <p className="mt-1 text-sm leading-6 text-muted-foreground">
@@ -349,6 +371,7 @@ function SubjectStudyView({ slug, data }: { slug: string; data: SubjectStudy }) 
                 </div>
               </div>
             </Card>
+            </div>
           </section>
 
           <section aria-labelledby="deep-roadmap-heading">

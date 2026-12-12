@@ -17,10 +17,11 @@ import { LanguageProvider } from "@/components/LanguageProvider";
 import { PomodoroProvider } from "@/components/PomodoroProvider";
 import { ContentProtection } from "@/components/ContentProtection";
 import { FeedbackProvider } from "@/components/FeedbackProvider";
+import { AccessibilityProvider } from "@/components/AccessibilityProvider";
 
 function NotFoundComponent() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
+    <div className="flex min-h-dvh items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
         <h1 className="text-7xl font-bold text-foreground">404</h1>
         <h2 className="mt-4 text-xl font-semibold text-foreground">Página não encontrada</h2>
@@ -48,7 +49,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
   }, [error]);
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background px-4">
+    <div className="flex min-h-dvh items-center justify-center bg-background px-4">
       <div className="max-w-md text-center">
         <h1 className="text-xl font-semibold tracking-tight text-foreground">
           Esta página não carregou
@@ -134,7 +135,7 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <AuthProvider><FeedbackProvider><LanguageProvider><PomodoroProvider><ContentProtection><Outlet /></ContentProtection></PomodoroProvider></LanguageProvider></FeedbackProvider></AuthProvider>
+      <AuthProvider><AccessibilityProvider><FeedbackProvider><LanguageProvider><PomodoroProvider><ContentProtection><Outlet /></ContentProtection></PomodoroProvider></LanguageProvider></FeedbackProvider></AccessibilityProvider></AuthProvider>
     </QueryClientProvider>
   );
 }

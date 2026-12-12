@@ -79,6 +79,7 @@ function Perfil() {
 
           <div className="mt-6 flex flex-wrap gap-2">
             <input
+              aria-label="Seu nome"
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="Seu nome"

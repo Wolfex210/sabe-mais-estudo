@@ -13,6 +13,7 @@ import { usePlanAccess } from "@/lib/plan-access";
 
 import { useLanguage } from "@/components/LanguageProvider";
 import { SoundToggle } from "@/components/FeedbackProvider";
+import { AccessibilityControls } from "@/components/AccessibilityControls";
 
 const navGroups = [
   {
@@ -79,7 +80,25 @@ type BeforeInstallPromptEvent = Event & {
 export function SiteLayout({ children }: { children: ReactNode }) {
   const { t } = useLanguage();
   const [open, setOpen] = useState(false);
+  const [online, setOnline] = useState(true);
   const [installPrompt, setInstallPrompt] = useState<BeforeInstallPromptEvent | null>(null);
+
+  useEffect(() => {
+    const updateConnection = () => setOnline(navigator.onLine);
+    updateConnection();
+    window.addEventListener("online", updateConnection);
+    window.addEventListener("offline", updateConnection);
+    return () => {
+      window.removeEventListener("online", updateConnection);
+      window.removeEventListener("offline", updateConnection);
+    };
+  }, []);
+
+  useEffect(() => {
+    const closeOnEscape = (event: KeyboardEvent) => { if (event.key === "Escape") setOpen(false); };
+    document.addEventListener("keydown", closeOnEscape);
+    return () => document.removeEventListener("keydown", closeOnEscape);
+  }, []);
 
   useEffect(() => {
     const handleBeforeInstallPrompt = (event: Event) => {
@@ -111,7 +130,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
   const { user } = useAuth();
   const { current } = levelOf(state.points);
   const { plan: activePlan, resolved: planResolved } = usePlanAccess();
-  const accessLocked = (user ? planResolved && !activePlan : trialExpired(state)) && location.pathname !== "/planos";
+  const accessLocked = (user ? planResolved && !activePlan : trialExpired(state)) && !["/planos", "/ajuda"].includes(location.pathname);
 
   const navigation = (mobile = false) => (
     <div className="space-y-5">
@@ -144,7 +163,9 @@ export function SiteLayout({ children }: { children: ReactNode }) {
   );
 
   return (
-    <div className="flex min-h-screen flex-col bg-background">
+    <div className="flex min-h-dvh flex-col bg-background">
+      <a href="#conteudo-principal" className="skip-link">Pular para o conteúdo principal</a>
+      {!online && <div role="status" className="border-b border-border bg-secondary px-4 py-2 text-center text-sm font-medium text-foreground">Você está sem internet. Materiais já baixados continuam disponíveis; novas aulas exigem conexão.</div>}
       <header className="sticky top-0 z-40 border-b border-border/70 bg-background/95 backdrop-blur">
         <div className="flex h-16 w-full items-center justify-between gap-3 px-4 sm:px-6">
           <Link to="/" className="flex shrink-0 items-center gap-2 font-bold text-foreground">
@@ -155,7 +176,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
           </Link>
 
           <div className="ml-auto flex items-center gap-2">
-            <SoundToggle />
+            <span className="hidden sm:contents"><AccessibilityControls /><SoundToggle /></span>
             <Link
               to="/perfil"
               className="hidden rounded-lg border border-border px-3 py-2 text-xs font-semibold text-muted-foreground transition-colors hover:text-foreground sm:block"
@@ -165,7 +186,8 @@ export function SiteLayout({ children }: { children: ReactNode }) {
             <button
               type="button"
               onClick={handleInstallApp}
-              className="inline-flex items-center gap-1.5 rounded-lg border border-primary/25 bg-primary/10 px-3 py-2 text-xs font-semibold text-primary transition-colors hover:bg-primary/15"
+              className="inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-primary/25 bg-primary/10 px-3 py-2 text-xs font-semibold text-primary transition-colors hover:bg-primary/15"
+              aria-label="Baixar ou instalar o aplicativo Sabe Mais"
               title="Instalar o Sabe Mais como aplicativo"
             >
               <Download className="h-4 w-4" />
@@ -178,7 +200,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
               aria-label={open ? "Fechar menu" : "Abrir menu"}
               aria-expanded={open}
               onClick={() => setOpen((v) => !v)}
-              className="rounded-lg border border-border p-2 text-foreground lg:hidden"
+              className="min-h-11 min-w-11 rounded-lg border border-border p-2 text-foreground lg:hidden"
             >
               {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
@@ -207,11 +229,11 @@ export function SiteLayout({ children }: { children: ReactNode }) {
         <div className="min-w-0 flex-1">
           {open && (
             <div className="fixed inset-0 top-16 z-30 bg-background lg:hidden">
-              <nav className="h-full overflow-y-auto px-4 py-5">{navigation(true)}</nav>
+              <nav aria-label="Navegação principal" className="h-full overflow-y-auto px-4 py-5"><div className="mb-5 flex items-center gap-3 rounded-xl border border-border p-3 sm:hidden"><AccessibilityControls /><SoundToggle /><span className="text-sm font-semibold text-foreground">Acessibilidade e sons</span></div>{navigation(true)}</nav>
             </div>
           )}
 
-          <main key={location.pathname} className="page-enter min-h-[60vh]">{children}</main>
+          <main id="conteudo-principal" tabIndex={-1} key={location.pathname} className="page-enter min-h-[60vh]">{children}</main>
 
           {accessLocked && (
             <div className="fixed inset-0 z-[100] flex items-center justify-center bg-background/95 px-4 backdrop-blur-sm">
