@@ -5,7 +5,7 @@ import { useAppState } from "@/lib/store";
 import { subjects } from "@/lib/catalog";
 
 export const Route = createFileRoute("/certificados")({
-  head: () => ({ meta: [{ title: "Certificados de estudo — Sabe Mais" }, { name: "description", content: "Consulte seus marcos de estudo e imprima um comprovante de conclusão de trilha." }] }),
+  head: () => ({ meta: [{ title: "Certificados de estudo — Sabe Mais" }, { property: "og:title", content: "Certificados de estudo — Sabe Mais" }, { property: "og:description", content: "Consulte seus marcos de estudo e imprima um comprovante de conclusão de trilha." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }, { name: "description", content: "Consulte seus marcos de estudo e imprima um comprovante de conclusão de trilha." }] }),
   component: Certificados,
 });
 

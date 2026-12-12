@@ -1,3 +1,4 @@
+// Historical orders keep their original amount; new registration charges are disabled by registration-policy.
 export const REGISTRATION_AMOUNT_CENTS = 100;
 
 export function isRegistrationPaymentApproved(payment: {

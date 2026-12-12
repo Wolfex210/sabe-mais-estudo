@@ -8,7 +8,7 @@ import { getCoursePhoto } from "@/lib/course-photos";
 
 export const Route = createFileRoute("/faculdade/")({
   head: () => ({ meta: [
-    { title: "Faculdade — Sabe Mais" },
+    { title: "Faculdade — Sabe Mais" }, { property: "og:title", content: "Faculdade — Sabe Mais" }, { property: "og:description", content: "40 trilhas educacionais aprofundadas de graduação, organizadas por semestres, disciplinas, projetos e competências." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" },
     { name: "description", content: "40 trilhas educacionais aprofundadas de graduação, organizadas por semestres, disciplinas, projetos e competências." }
   ]}),
   component: Faculdade,

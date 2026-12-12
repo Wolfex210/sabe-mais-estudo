@@ -3,7 +3,7 @@ import { useState } from "react";
 import { SiteLayout, PageHeader, Card } from "@/components/SiteLayout";
 
 export const Route = createFileRoute("/ajuda")({
-  head: () => ({ meta: [{ title: "Ajuda e suporte — Sabe Mais" }, { name: "description", content: "Orientações para usar as ferramentas de estudo e resolver dúvidas comuns no Sabe Mais." }] }),
+  head: () => ({ meta: [{ title: "Ajuda e suporte — Sabe Mais" }, { property: "og:title", content: "Ajuda e suporte — Sabe Mais" }, { property: "og:description", content: "Orientações para usar as ferramentas de estudo e resolver dúvidas comuns no Sabe Mais." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }, { name: "description", content: "Orientações para usar as ferramentas de estudo e resolver dúvidas comuns no Sabe Mais." }] }),
   component: Ajuda,
 });
 

@@ -1,6 +1,7 @@
 import { createServerFn } from '@tanstack/react-start';
 import { requireSupabaseAuth } from '@/integrations/supabase/auth-middleware';
 import { REGISTRATION_AMOUNT_CENTS, isRegistrationPaymentApproved } from './registration-payment';
+import { requiresRegistrationPayment } from './registration-policy';
 
 type Payment = {
   id: number; status: string; transaction_amount: number; currency_id: string;
@@ -23,6 +24,7 @@ async function mercadoPago(path: string, init?: RequestInit): Promise<Payment> {
 export const getRegistrationAccess = createServerFn({ method: 'GET' })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }) => {
+    if (!requiresRegistrationPayment()) return { allowed: true, error: '' };
     const { data, error } = await context.supabase.from('registration_payments').select('paid_at,status').eq('user_id', context.userId).maybeSingle();
     if (error) return { allowed: false, error: 'Não foi possível verificar o pagamento. Tente novamente.' };
     return { allowed: data?.status === 'approved' && Boolean(data.paid_at), error: '' };
@@ -31,6 +33,7 @@ export const getRegistrationAccess = createServerFn({ method: 'GET' })
 export const createRegistrationPix = createServerFn({ method: 'POST' })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }) => {
+    if (!requiresRegistrationPayment()) return { error: 'O cadastro é gratuito. Não é necessário gerar um Pix.' };
     try {
       if (!process.env['MERCADO_PAGO_ACCESS_TOKEN']) return { error: 'O Pix ainda não está disponível. A configuração do Mercado Pago está pendente.' };
       const { data: { user }, error: authError } = await context.supabase.auth.getUser();

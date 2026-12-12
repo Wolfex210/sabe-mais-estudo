@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { SiteLayout, PageHeader, Card } from "@/components/SiteLayout";
 import { actions, useAppState } from "@/lib/store";
 
-export const Route = createFileRoute("/caderno-erros")({ head: () => ({ meta: [{ title: "Caderno de erros — Sabe Mais" }] }), component: CadernoErros });
+export const Route = createFileRoute("/caderno-erros")({ head: () => ({ meta: [{ title: "Caderno de erros — Sabe Mais" }, { name: "description", content: "Acompanhe as questões erradas e revise as respostas e explicações no Sabe Mais." }, { property: "og:title", content: "Caderno de erros — Sabe Mais" }, { property: "og:description", content: "Acompanhe as questões erradas e revise as respostas e explicações no Sabe Mais." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }] }), component: CadernoErros });
 
 function CadernoErros() {
   const s=useAppState(); const errors=[...s.errors].reverse(); const pending=errors.filter(e=>!e.resolved);

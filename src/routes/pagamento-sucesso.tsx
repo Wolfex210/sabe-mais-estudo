@@ -3,7 +3,7 @@ import { CheckCircle2 } from "lucide-react";
 import { SiteLayout, Card, PageHeader } from "@/components/SiteLayout";
 
 export const Route = createFileRoute("/pagamento-sucesso")({
-  head: () => ({ meta: [{ title: "Pagamento confirmado — Sabe Mais" }] }),
+  head: () => ({ meta: [{ title: "Pagamento confirmado — Sabe Mais" }, { name: "description", content: "Acompanhe a confirmação da compra de seu plano de estudos no Sabe Mais." }, { property: "og:title", content: "Pagamento confirmado — Sabe Mais" }, { property: "og:description", content: "Acompanhe a confirmação da compra de seu plano de estudos no Sabe Mais." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }] }),
   component: PagamentoSucesso,
 });
 

@@ -6,7 +6,7 @@ import { getQuizBank } from "@/lib/study.functions";
 import { inlineStudyNotice, useStudy } from "@/components/StudyGate";
 
 export const Route = createFileRoute("/cartoes")({
-  head: () => ({ meta: [{ title: "Flashcards — Sabe Mais" }, { name: "description", content: "Revise conceitos com cartões de pergunta e resposta." }] }),
+  head: () => ({ meta: [{ title: "Flashcards — Sabe Mais" }, { property: "og:title", content: "Flashcards — Sabe Mais" }, { property: "og:description", content: "Revise conceitos com cartões de pergunta e resposta." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }, { name: "description", content: "Revise conceitos com cartões de pergunta e resposta." }] }),
   component: Cartoes,
 });
 

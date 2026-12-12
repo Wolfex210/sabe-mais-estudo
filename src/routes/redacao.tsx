@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import { SiteLayout, PageHeader, Card } from "@/components/SiteLayout";
 
 export const Route = createFileRoute("/redacao")({
-  head: () => ({ meta: [{ title: "Oficina de redação — Sabe Mais" }, { name: "description", content: "Pratique redações com temas, estrutura e checklist de revisão." }] }),
+  head: () => ({ meta: [{ title: "Oficina de redação — Sabe Mais" }, { property: "og:title", content: "Oficina de redação — Sabe Mais" }, { property: "og:description", content: "Pratique redações com temas, estrutura e checklist de revisão." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }, { name: "description", content: "Pratique redações com temas, estrutura e checklist de revisão." }] }),
   component: Redacao,
 });
 

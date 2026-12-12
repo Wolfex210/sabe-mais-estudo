@@ -14,7 +14,7 @@
 - Use as lookup keys estáveis dos planos Stripe no checkout incorporado e resolva Price IDs no servidor; isso separa preços exibidos de identificadores de cobrança e mantém o Preview e a produção consistentes.
 - Keep the college catalog in a separate typed module with course-scoped discipline IDs and reuse the lesson, quiz and progress engines; this prevents collisions with school curricula and keeps account data independent of educational content.
 - Study content (subjects, lessons, quizzes, college courses) is served only by authenticated server functions that check the plan server-side; client code imports just the public catalog, so paid content never ships in the browser bundle.
-- Registration payments use separate owner-readable, server-write-only orders and server-verified Mercado Pago Pix status; account creation precedes payment for secure ownership, while dashboard access requires confirmed payment.
+- Registration fee policy is separate from subscriptions: authenticated dashboard access does not require a registration payment while the fee is disabled; reject new registration Pix creation and retain verified historical orders without marking them paid.
 - Keep the Pomodoro controller in the root provider and calculate time from absolute deadlines, so route changes and background timer throttling do not reset or slow sessions.
 - Search entries carry stable section IDs and optional school-year parameters so search opens the exact authorized content; totals are computed before display pagination.
 - Keep reinforcement datasets server-loaded through the existing study authorization and export worksheets from authorized responses, so downloadable content does not bypass plan checks.

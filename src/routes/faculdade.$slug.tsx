@@ -16,7 +16,11 @@ export const Route = createFileRoute("/faculdade/$slug")({
   },
   head: ({loaderData}) => ({meta:[
     {title: loaderData ? `${loaderData.name} — Faculdade | Sabe Mais` : "Curso — Sabe Mais"},
-    {name:"description",content:loaderData?.description ?? "Trilha educacional de graduação do Sabe Mais."}
+    {name:"description",content:loaderData?.description ?? "Trilha educacional de graduação do Sabe Mais."},
+    {property:"og:title",content:loaderData ? `${loaderData.name} — Faculdade | Sabe Mais` : "Curso — Sabe Mais"},
+    {property:"og:description",content:loaderData?.description ?? "Trilha educacional de graduação do Sabe Mais."},
+    {property:"og:type",content:"website"},
+    {name:"twitter:card",content:"summary_large_image"}
   ]}),
   component: FaculdadeCurso,
 });

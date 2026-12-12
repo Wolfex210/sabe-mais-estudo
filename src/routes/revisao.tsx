@@ -2,7 +2,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { SiteLayout, PageHeader, Card } from "@/components/SiteLayout";
 import { actions, useAppState } from "@/lib/store";
 
-export const Route = createFileRoute("/revisao")({ head: () => ({ meta: [{ title: "Revisão inteligente — Sabe Mais" }] }), component: Revisao });
+export const Route = createFileRoute("/revisao")({ head: () => ({ meta: [{ title: "Revisão inteligente — Sabe Mais" }, { name: "description", content: "Revise os erros pendentes e organize suas próximas sessões de estudo no Sabe Mais." }, { property: "og:title", content: "Revisão inteligente — Sabe Mais" }, { property: "og:description", content: "Revise os erros pendentes e organize suas próximas sessões de estudo no Sabe Mais." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }] }), component: Revisao });
 
 function Revisao() {
   const s=useAppState();

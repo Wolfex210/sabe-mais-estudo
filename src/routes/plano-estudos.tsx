@@ -5,7 +5,7 @@ import { actions, useAppState } from "@/lib/store";
 import { subjects } from "@/lib/catalog";
 
 export const Route = createFileRoute("/plano-estudos")({
-  head: () => ({ meta: [{ title: "Plano de estudos — Sabe Mais" }, { name: "description", content: "Monte uma rotina semanal adaptada ao seu tempo, objetivos e desempenho nos quizzes." }] }),
+  head: () => ({ meta: [{ title: "Plano de estudos — Sabe Mais" }, { property: "og:title", content: "Plano de estudos — Sabe Mais" }, { property: "og:description", content: "Monte uma rotina semanal adaptada ao seu tempo, objetivos e desempenho nos quizzes." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }, { name: "description", content: "Monte uma rotina semanal adaptada ao seu tempo, objetivos e desempenho nos quizzes." }] }),
   component: PlanoEstudos,
 });
 

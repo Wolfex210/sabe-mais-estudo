@@ -75,19 +75,42 @@ export function FeedbackProvider({ children }: { children: ReactNode }) {
       const element = isInteractive(event.target);
       if (element) animate(element, event.clientX, event.clientY);
     };
-    const onKeyboardClick = (event: MouseEvent) => {
-      if (event.detail !== 0) return;
+    const onClick = (event: MouseEvent) => {
       const element = isInteractive(event.target);
       if (!element) return;
+      if (enabledRef.current && !element.hasAttribute("data-no-click-sound")) {
+        try {
+          const context = audioRef.current ?? new AudioContext();
+          audioRef.current = context;
+          void context.resume().catch(() => {});
+          const oscillator = context.createOscillator();
+          const gain = context.createGain();
+          const start = context.currentTime + 0.005;
+          oscillator.type = "sine";
+          oscillator.frequency.setValueAtTime(850, start);
+          oscillator.frequency.exponentialRampToValueAtTime(420, start + 0.055);
+          gain.gain.setValueAtTime(0.0001, start);
+          gain.gain.exponentialRampToValueAtTime(0.045, start + 0.006);
+          gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.065);
+          oscillator.connect(gain);
+          gain.connect(context.destination);
+          oscillator.start(start);
+          oscillator.stop(start + 0.075);
+          oscillator.onended = () => { oscillator.disconnect(); gain.disconnect(); };
+        } catch {
+          // Navegação continua funcionando quando o aparelho não permite áudio.
+        }
+      }
+      if (event.detail !== 0) return;
       const rect = element.getBoundingClientRect();
       animate(element, rect.left + rect.width / 2, rect.top + rect.height / 2);
     };
 
     document.addEventListener("pointerdown", onPointerDown, { passive: true });
-    document.addEventListener("click", onKeyboardClick);
+    document.addEventListener("click", onClick, true);
     return () => {
       document.removeEventListener("pointerdown", onPointerDown);
-      document.removeEventListener("click", onKeyboardClick);
+      document.removeEventListener("click", onClick, true);
     };
   }, []);
 
@@ -150,13 +173,14 @@ export function FeedbackProvider({ children }: { children: ReactNode }) {
 
 export function SoundToggle() {
   const { soundEnabled, toggleSound } = useFeedback();
-  const label = soundEnabled ? "Desativar sons de acerto e erro" : "Ativar sons de acerto e erro";
+  const label = soundEnabled ? "Desativar sons" : "Ativar sons";
   return (
     <Button
       type="button"
       variant="outline"
       size="icon"
       onClick={toggleSound}
+      data-no-click-sound
       aria-label={label}
       aria-pressed={soundEnabled}
       title={soundEnabled ? "Sons ativados" : "Sons desativados"}

@@ -1,4 +1,5 @@
 # Conteúdo por ano
+- [x] Adicionar som discreto de clique às abas e controles, respeitando o botão de silêncio; cadastro gratuito, painel autenticado sem pagamento e redirecionamento da antiga cobrança verificados, sem alterar os planos.
 - [x] Adicionar efeitos de clique/toque e sons de acerto/erro ativados por padrão, com controle para silenciar; quiz e simulado reais, desafio, persistência do silêncio, celular e movimento reduzido verificados.
 - [x] Corrigir pesquisa: relevância real, total sem corte e abertura direta do conteúdo encontrado; resumo específico verificado em conta conectada.
 - [x] Adicionar primeira ampliação das nove matérias fundamentais: 27 explicações, 134 exercícios comentados e planilhas CSV; Matemática com 86 exercícios e download verificado. Não representa currículo completo de todos os anos.

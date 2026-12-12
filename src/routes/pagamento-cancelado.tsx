@@ -3,7 +3,7 @@ import { XCircle } from "lucide-react";
 import { SiteLayout, Card, PageHeader } from "@/components/SiteLayout";
 
 export const Route = createFileRoute("/pagamento-cancelado")({
-  head: () => ({ meta: [{ title: "Checkout cancelado — Sabe Mais" }] }),
+  head: () => ({ meta: [{ title: "Checkout cancelado — Sabe Mais" }, { name: "description", content: "Volte aos planos do Sabe Mais após cancelar uma tentativa de compra." }, { property: "og:title", content: "Checkout cancelado — Sabe Mais" }, { property: "og:description", content: "Volte aos planos do Sabe Mais após cancelar uma tentativa de compra." }, { property: "og:type", content: "website" }, { name: "twitter:card", content: "summary_large_image" }] }),
   component: PagamentoCancelado,
 });
 
