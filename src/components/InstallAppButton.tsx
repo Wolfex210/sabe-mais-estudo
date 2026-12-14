@@ -21,6 +21,7 @@ export function InstallAppButton() {
   const [installed, setInstalled] = useState(false);
   const [helpOpen, setHelpOpen] = useState(false);
   const [installing, setInstalling] = useState(false);
+  const [installMessage, setInstallMessage] = useState("");
 
   useEffect(() => {
     const displayMode = window.matchMedia("(display-mode: standalone)");
@@ -48,26 +49,33 @@ export function InstallAppButton() {
     };
   }, []);
 
+  const openInstallHelp = () => {
+    setInstallMessage("");
+    setHelpOpen(true);
+  };
+
   const handleInstall = async () => {
-    if (installed) {
-      setHelpOpen(true);
-      return;
-    }
+    if (installed) return;
     if (!installPrompt) {
-      setHelpOpen(true);
+      setInstallMessage("O Chrome ainda não ofereceu a instalação direta nesta página. Siga o tutorial acima para concluir pelo menu do navegador.");
       return;
     }
 
     setInstalling(true);
+    setInstallMessage("");
     try {
       await installPrompt.prompt();
       const choice = await installPrompt.userChoice;
       setInstallPrompt(null);
       if (choice.outcome === "accepted") {
         setInstalled(true);
+        setHelpOpen(false);
       } else {
-        setHelpOpen(true);
+        setInstallMessage("A instalação foi cancelada. Quando quiser, toque em “Instalar aplicativo” para tentar novamente.");
       }
+    } catch {
+      setInstallPrompt(null);
+      setInstallMessage("Não foi possível abrir a instalação automática. Siga o tutorial acima para instalar pelo menu do Chrome.");
     } finally {
       setInstalling(false);
     }
@@ -77,9 +85,8 @@ export function InstallAppButton() {
     <>
       <button
         type="button"
-        onClick={handleInstall}
-        disabled={installing}
-        className="inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-primary/25 bg-primary/10 px-3 py-2 text-xs font-semibold text-primary transition-colors hover:bg-primary/15 disabled:cursor-wait disabled:opacity-70"
+        onClick={openInstallHelp}
+        className="inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-primary/25 bg-primary/10 px-3 py-2 text-xs font-semibold text-primary transition-colors hover:bg-primary/15"
         aria-label={installed ? "Sabe Mais instalado; ver informações" : "Instalar o Sabe Mais pelo Chrome"}
         title={installed ? "Sabe Mais instalado" : "Instalar o Sabe Mais pelo Chrome"}
       >
@@ -124,6 +131,22 @@ export function InstallAppButton() {
                   <li>Toque em <strong className="text-foreground">Instalar app</strong> ou <strong className="text-foreground">Adicionar à tela inicial</strong> e confirme.</li>
                 </ol>
               </section>
+            </div>
+          )}
+
+          {!installed && (
+            <div className="space-y-2">
+              <button
+                type="button"
+                onClick={handleInstall}
+                disabled={installing}
+                className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-primary px-6 py-3 text-base font-bold text-primary-foreground shadow-soft transition-[transform,background-color] hover:-translate-y-0.5 hover:bg-primary/90 disabled:cursor-wait disabled:opacity-70"
+              >
+                <Download className="h-5 w-5" />
+                {installing ? "Abrindo instalação…" : "Instalar aplicativo"}
+              </button>
+              <p className="text-center text-xs text-muted-foreground">O Chrome pedirá sua confirmação para concluir a instalação.</p>
+              {installMessage && <p role="status" className="rounded-xl bg-secondary/70 p-3 text-center text-sm leading-relaxed text-foreground">{installMessage}</p>}
             </div>
           )}
 
