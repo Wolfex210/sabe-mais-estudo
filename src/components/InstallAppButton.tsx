@@ -15,7 +15,7 @@ type BeforeInstallPromptEvent = Event & {
 
 type NavigatorWithStandalone = Navigator & { standalone?: boolean };
 
-/** Botão de instalação com o prompt nativo do Chrome e alternativa guiada. */
+/** Botão que instala o Sabe Mais direto da página, pelo instalador nativo do Chrome. */
 export function InstallAppButton() {
   const [installPrompt, setInstallPrompt] = useState<BeforeInstallPromptEvent | null>(null);
   const [installed, setInstalled] = useState(false);
@@ -49,15 +49,14 @@ export function InstallAppButton() {
     };
   }, []);
 
-  const openInstallHelp = () => {
-    setInstallMessage("");
-    setHelpOpen(true);
-  };
+  const runInstall = async () => {
+    if (installed || installing) return;
 
-  const handleInstall = async () => {
-    if (installed) return;
     if (!installPrompt) {
-      setInstallMessage("O Chrome ainda não ofereceu a instalação direta nesta página. Siga o tutorial acima para concluir pelo menu do navegador.");
+      setInstallMessage(
+        "O Chrome ainda não ofereceu a instalação direta nesta página. Siga o tutorial abaixo para concluir pelo menu do navegador.",
+      );
+      setHelpOpen(true);
       return;
     }
 
@@ -71,11 +70,14 @@ export function InstallAppButton() {
         setInstalled(true);
         setHelpOpen(false);
       } else {
-        setInstallMessage("A instalação foi cancelada. Quando quiser, toque em “Instalar aplicativo” para tentar novamente.");
+        setInstallMessage("A instalação foi cancelada. Quando quiser, toque em “Instalar app” para tentar novamente.");
       }
     } catch {
       setInstallPrompt(null);
-      setInstallMessage("Não foi possível abrir a instalação automática. Siga o tutorial acima para instalar pelo menu do Chrome.");
+      setInstallMessage(
+        "Não foi possível abrir a instalação automática. Siga o tutorial abaixo para instalar pelo menu do Chrome.",
+      );
+      setHelpOpen(true);
     } finally {
       setInstalling(false);
     }
@@ -85,10 +87,10 @@ export function InstallAppButton() {
     <>
       <button
         type="button"
-        onClick={openInstallHelp}
+        onClick={runInstall}
         className="inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-primary/25 bg-primary/10 px-3 py-2 text-xs font-semibold text-primary transition-colors hover:bg-primary/15"
-        aria-label={installed ? "Sabe Mais instalado; ver informações" : "Instalar o Sabe Mais pelo Chrome"}
-        title={installed ? "Sabe Mais instalado" : "Instalar o Sabe Mais pelo Chrome"}
+        aria-label={installed ? "Sabe Mais instalado" : "Instalar o Sabe Mais agora pelo Chrome"}
+        title={installed ? "Sabe Mais instalado" : "Instalar o Sabe Mais agora pelo Chrome"}
       >
         {installed ? <CheckCircle2 className="h-4 w-4" /> : <Download className="h-4 w-4" />}
         <span className="hidden sm:inline">{installed ? "App instalado" : installing ? "Instalando…" : "Instalar app"}</span>
@@ -138,7 +140,7 @@ export function InstallAppButton() {
             <div className="space-y-2">
               <button
                 type="button"
-                onClick={handleInstall}
+                onClick={runInstall}
                 disabled={installing}
                 className="inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-xl bg-primary px-6 py-3 text-base font-bold text-primary-foreground shadow-soft transition-[transform,background-color] hover:-translate-y-0.5 hover:bg-primary/90 disabled:cursor-wait disabled:opacity-70"
               >
