@@ -1,3 +1,6 @@
+# Instalação pelo Chrome
+- [x] Corrigir os ícones de instalação e oferecer prompt nativo ou instruções para Chrome no computador, Android e acesso encontrado pelo Google; sem Play Store ou modo offline novo. Instalador nativo, ausência de erros de instalação e celular verificados.
+
 # Melhorias de acessibilidade, conteúdo e confiança
 - [x] Ampliar as nove matérias fundamentais com primeira etapa de 18 trilhas, pré-requisitos, exemplos, 72 exercícios progressivos e fontes; não representa currículo completo.
 - [x] Adicionar ajustes de letra e contraste, navegação por teclado e leitura em voz alta com a voz disponível no aparelho.

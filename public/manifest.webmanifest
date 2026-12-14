@@ -1,19 +1,33 @@
 {
+  "id": "/",
   "name": "Sabe Mais — Plataforma de estudos",
   "short_name": "Sabe Mais",
-  "description": "Plataforma de estudos com matérias, quizzes, simulados e ferramentas.",
+  "description": "Plataforma brasileira de estudos com matérias, quizzes, simulados e ferramentas.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "background_color": "#ffffff",
   "theme_color": "#2563eb",
   "lang": "pt-BR",
+  "categories": ["education", "productivity"],
   "icons": [
     {
-      "src": "/icons/sabe-mais.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "src": "/icons/sabe-mais-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/sabe-mais-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/sabe-mais-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
     }
   ]
 }

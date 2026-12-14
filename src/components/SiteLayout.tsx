@@ -2,7 +2,7 @@
 import { Link, useLocation } from "@tanstack/react-router";
 import { useEffect, useState, type ReactNode } from "react";
 import {
-  Menu, X, GraduationCap, Download, House, BookOpen, GraduationCap as College,
+  Menu, X, GraduationCap, House, BookOpen, GraduationCap as College,
   Wrench, Brain, Trophy, LayoutDashboard, CalendarDays, NotebookPen,
   RotateCcw, ClipboardCheck, TrendingUp, CreditCard, Search, UserRound, Layers3, PenLine, CircleHelp, Award,
 } from "lucide-react";
@@ -14,6 +14,7 @@ import { usePlanAccess } from "@/lib/plan-access";
 import { useLanguage } from "@/components/LanguageProvider";
 import { SoundToggle } from "@/components/FeedbackProvider";
 import { AccessibilityControls } from "@/components/AccessibilityControls";
+import { InstallAppButton } from "@/components/InstallAppButton";
 
 const navGroups = [
   {
@@ -72,16 +73,10 @@ export function AdSlot({ label = "Espaço reservado para publicidade" }: { label
   );
 }
 
-type BeforeInstallPromptEvent = Event & {
-  prompt: () => Promise<void>;
-  userChoice: Promise<{ outcome: "accepted" | "dismissed"; platform: string }>;
-};
-
 export function SiteLayout({ children }: { children: ReactNode }) {
   const { t } = useLanguage();
   const [open, setOpen] = useState(false);
   const [online, setOnline] = useState(true);
-  const [installPrompt, setInstallPrompt] = useState<BeforeInstallPromptEvent | null>(null);
 
   useEffect(() => {
     const updateConnection = () => setOnline(navigator.onLine);
@@ -99,31 +94,6 @@ export function SiteLayout({ children }: { children: ReactNode }) {
     document.addEventListener("keydown", closeOnEscape);
     return () => document.removeEventListener("keydown", closeOnEscape);
   }, []);
-
-  useEffect(() => {
-    const handleBeforeInstallPrompt = (event: Event) => {
-      event.preventDefault();
-      setInstallPrompt(event as BeforeInstallPromptEvent);
-    };
-
-    window.addEventListener("beforeinstallprompt", handleBeforeInstallPrompt);
-    if ("serviceWorker" in navigator) {
-      navigator.serviceWorker.register("/sw.js").catch(() => {});
-    }
-    return () => window.removeEventListener("beforeinstallprompt", handleBeforeInstallPrompt);
-  }, []);
-
-  const handleInstallApp = async () => {
-    if (installPrompt) {
-      await installPrompt.prompt();
-      await installPrompt.userChoice;
-      setInstallPrompt(null);
-      return;
-    }
-    window.alert(
-      "Para instalar o Sabe Mais como aplicativo, use o botão de instalar do navegador. No Chrome/Edge, procure o ícone de instalação na barra de endereço."
-    );
-  };
 
   const state = useAppState();
   const location = useLocation();
@@ -183,16 +153,7 @@ export function SiteLayout({ children }: { children: ReactNode }) {
             >
               {current.name} · {state.points} pts
             </Link>
-            <button
-              type="button"
-              onClick={handleInstallApp}
-              className="inline-flex min-h-11 items-center gap-1.5 rounded-lg border border-primary/25 bg-primary/10 px-3 py-2 text-xs font-semibold text-primary transition-colors hover:bg-primary/15"
-              aria-label="Baixar ou instalar o aplicativo Sabe Mais"
-              title="Instalar o Sabe Mais como aplicativo"
-            >
-              <Download className="h-4 w-4" />
-              <span className="hidden sm:inline">{t("Baixar app")}</span>
-            </button>
+            <InstallAppButton />
             <Button asChild variant="outline" size="sm">
               <Link to={user ? "/perfil" : "/conta"}>{user ? state.avatar : t("Entrar")}</Link>
             </Button>
