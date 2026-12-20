@@ -44,3 +44,9 @@
 - [x] Criar página de pagamento pós-cadastro (/pagamento) e condicionar dashboard à confirmação no servidor; recebimento real ainda não testado.
 - [ ] Habilitar Pix real nas assinaturas quando a Stripe liberar a conta e o método: consulta à conta real confirmou país BR, charges_enabled=false e pix.available=false nas configurações de pagamento; bloqueado pela aprovação/disponibilidade da Stripe. Não forçar Pix no checkout enquanto indisponível.- [x] Exigir senha atual na troca de senha para quem está logado.
 - [x] Entregar aulas, quizzes e cursos somente pelo servidor após conferir login e plano.
+
+# Guarda Municipal de Balneário Camboriú
+- [ ] Incluir matéria com todo o programa transcrito do Anexo II, aulas originais, exercícios comentados, referências das leis e orientações das cinco etapas; conferir com o edital oficial.
+- [ ] Integrar catálogo, busca, quizzes e conteúdo protegido sem modificar a ordem de acesso das matérias existentes; testar matéria, acesso e celular.
+- [ ] Produzir story de 15 segundos anunciando a inclusão; aguarda aprovação do roteiro e do uso de créditos.
+- [ ] Story ajustado conforme escolha do usuário: somente textos e música calma, sem voz; reutilizar a faixa calma anterior se disponível.
