@@ -654,6 +654,8 @@ export const subjects: SubjectInfo[] = [
   "intro": "Prevenção, preparação, resposta comunitária e recuperação após desastres."
  }
 ];
+// Append only: existing entitlement positions must remain unchanged.
+subjects.push({ slug: "guarda-municipal-balneario-camboriu", name: "Guarda Municipal de Balneário Camboriú", emoji: "🛡️", color: "bg-blue-100", intro: "Preparação para o Edital 001/2026 da FURB: programa integral, aulas, leis, exercícios comentados e as cinco etapas do concurso." });
 export const facultyCatalog: FacultyCourseInfo[] = [
  {
   "slug": "engenharia-de-petroleo",

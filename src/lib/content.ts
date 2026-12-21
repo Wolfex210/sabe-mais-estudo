@@ -1,4 +1,5 @@
 /** Conteúdo didático e banco de questões do Sabe Mais. */
+import { guardSubject } from "./municipal-guard-content.server";
 
 export type Question = {
   q: string;
@@ -2566,5 +2567,8 @@ export function getExamPrep(slug: string): ExamPrepSection[] {
 export function getSubject(slug: string) {
   return subjects.find((s) => s.slug === slug);
 }
+
+// Append after the legacy enrichment passes to preserve the contest's authored bank.
+subjects.push(guardSubject);
 
 export { challenges, dailyChallenge, type Challenge } from "@/lib/challenges";

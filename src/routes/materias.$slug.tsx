@@ -11,9 +11,10 @@ import { ReinforcementView } from "@/components/ReinforcementView";
 import { useFeedback } from "@/components/FeedbackProvider";
 import { LearningPathView } from "@/components/LearningPathView";
 import { ReadAloudButton } from "@/components/ReadAloudButton";
+import { MunicipalGuardView } from "@/components/MunicipalGuardView";
 
 export const Route = createFileRoute("/materias/$slug")({
-  validateSearch: (search: Record<string, unknown>): { year?: string; result?: string } => ({ ...(typeof search["year"] === "string" ? { year: search["year"] } : {}), ...(typeof search["result"] === "string" ? { result: search["result"] } : {}) }),
+  validateSearch: (search: Record<string, unknown>): { year?: string; result?: string; section?: string } => ({ ...(typeof search["year"] === "string" ? { year: search["year"] } : {}), ...(typeof search["result"] === "string" ? { result: search["result"] } : {}), ...(typeof search["section"] === "string" ? { section: search["section"] } : {}) }),
   loader: ({ params }) => {
     const subject = getSubjectInfo(params.slug);
     if (!subject) throw notFound();
@@ -41,7 +42,7 @@ export const Route = createFileRoute("/materias/$slug")({
 function SubjectPage() {
   const { slug } = Route.useParams();
   const study = useStudy(["subject", slug], getSubjectStudy, { slug });
-  return <StudyState state={study}>{(data) => <SubjectStudyView key={slug} slug={slug} data={data} />}</StudyState>;
+  return <StudyState state={study}>{(data) => data.contest ? <MunicipalGuardView course={data.contest} subject={data.subject} /> : <SubjectStudyView key={slug} slug={slug} data={data} />}</StudyState>;
 }
 
 function SubjectStudyView({ slug, data }: { slug: string; data: SubjectStudy }) {

@@ -11,4 +11,6 @@ export type GuardCourse = {
   dates: { event: string; date: string }[]; stages: { title: string; paragraphs: string[] }[];
   laws: { label: string; url: string; guidance: string }[];
   requirements: string[]; exam: { area: GuardArea; count: number; weight: number }[];
+  noticePages: { page: number; text: string }[];
+  localStatuteText: string;
 };

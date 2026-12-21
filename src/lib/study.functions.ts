@@ -7,6 +7,7 @@ import type { Year } from "@/lib/years";
 import type { PlanId } from "@/lib/stripe-plans";
 import type { Reinforcement } from "@/lib/reinforcement";
 import type { LearningUnit } from "@/lib/learning-content";
+import type { GuardCourse } from "@/lib/municipal-guard";
 
 /**
  * Conteúdo de estudo protegido: só sai do servidor depois de conferir login e plano.
@@ -24,6 +25,7 @@ async function access(context: { supabase: Parameters<typeof import("@/lib/study
 
 export type SubjectTopic = { title: string; text: string; hasLesson: boolean };
 export type SubjectStudy = {
+  contest: GuardCourse | null;
   learningUnits: readonly LearningUnit[];
   reinforcement: Reinforcement | null;
   worksheet: string[][];
@@ -44,6 +46,12 @@ export const getSubjectStudy = createServerFn({ method: "POST" })
     if (!subject) return { status: "not_found" };
     const { mod, access: a } = await access(context);
     if (!mod.canOpenSubject(a, data.slug)) return { status: "locked", plan: a.plan };
+    if (data.slug === "guarda-municipal-balneario-camboriu") {
+      const { guardCourse } = await import("@/lib/municipal-guard-content.server");
+      const { setResponseHeader } = await import("@tanstack/react-start/server");
+      setResponseHeader("Cache-Control", "private, no-store");
+      return { status: "ok", data: { contest: guardCourse, learningUnits: [], reinforcement: null, worksheet: [], subject, deep: null, exam: [], help: [], curriculum: {}, topics: {} } };
+    }
     const { curriculum, YEARS } = await import("@/lib/curriculum");
     const { getTopics } = await import("@/lib/lessons");
     const { getReinforcement, worksheetRows } = await import("@/lib/reinforcement");
@@ -53,6 +61,7 @@ export const getSubjectStudy = createServerFn({ method: "POST" })
     const topics: SubjectStudy["topics"] = {};
     for (const year of YEARS) topics[year] = getTopics(data.slug, year).map((t) => ({ title: t.title, text: t.text, hasLesson: !!t.lesson }));
     return { status: "ok", data: {
+      contest: null,
       learningUnits,
       reinforcement, worksheet: reinforcement ? worksheetRows(reinforcement) : [],
       subject, deep: content.getDeepStudy(data.slug), exam: content.getExamPrep(data.slug),
