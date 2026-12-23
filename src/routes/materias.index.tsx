@@ -1,6 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
-import { Search } from "lucide-react";
+import { Search, ShieldCheck } from "lucide-react";
 import { SiteLayout, PageHeader, Card, AdSlot } from "@/components/SiteLayout";
 import { subjects } from "@/lib/catalog";
 import { subjectCoverImages } from "@/lib/subject-images";
@@ -27,13 +27,13 @@ const fundamentalSlugs = new Set(["portugues", "matematica", "ciencias", "biolog
 
 function Materias() {
   const [query, setQuery] = useState("");
-  const [category, setCategory] = useState<"fundamentais" | "todas">("fundamentais");
+  const [category, setCategory] = useState<"fundamentais" | "todas" | "concursos">("fundamentais");
   const { limits, plan } = usePlanAccess();
   const catalogSubjects = subjects;
   const normalize = (text: string) => text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
   const filteredSubjects = catalogSubjects.filter((subject) => {
     const matchesQuery = normalize(subject.name).includes(normalize(query.trim()));
-    return matchesQuery && (category === "todas" || fundamentalSlugs.has(subject.slug));
+    return matchesQuery && (query.trim() !== "" || category === "todas" || (category === "concursos" ? subject.slug === "guarda-municipal-balneario-camboriu" : fundamentalSlugs.has(subject.slug)));
   });
   const availableCount = Math.min(limits.subjects, subjects.length);
 
@@ -61,6 +61,7 @@ function Materias() {
           >
             Todas as matérias
           </button>
+          <button type="button" aria-pressed={category === "concursos"} onClick={() => setCategory("concursos")} className={`rounded-full border px-5 py-2.5 text-sm font-semibold transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${category === "concursos" ? "border-primary bg-primary text-primary-foreground" : "border-border bg-card text-foreground hover:bg-muted"}`}>Concursos</button>
         </div>
         {category === "fundamentais" && (
           <div className="mb-8 rounded-xl border border-border bg-card p-5">
@@ -90,7 +91,7 @@ function Materias() {
             const locked = subjects.findIndex((item) => item.slug === s.slug) >= limits.subjects;
             const contents = <Card className={`h-full ${locked ? "opacity-80" : ""}`}>
               <div className="relative overflow-hidden rounded-xl">
-                <img
+                {s.slug === "guarda-municipal-balneario-camboriu" ? <div className="flex h-36 items-center justify-center gap-4 bg-primary/10 text-primary"><ShieldCheck className="h-16 w-16" aria-hidden="true" /><span className="text-sm font-bold">GUARDA MUNICIPAL<br />Balneário Camboriú</span></div> : <img
                   src={subjectCoverImages[s.slug]}
                   alt={`Imagem ilustrativa de ${s.name}`}
                   loading="lazy"
@@ -101,7 +102,7 @@ function Materias() {
                   onError={(event) => {
                     event.currentTarget.style.display = "none";
                   }}
-                />
+                />}
                 <div className="absolute left-3 top-3 flex items-center gap-2">
                   <span className={`flex h-10 w-10 items-center justify-center rounded-xl text-2xl shadow-sm ${s.color}`}>{s.emoji}</span>
                 </div>
