@@ -46,7 +46,8 @@
 - [x] Entregar aulas, quizzes e cursos somente pelo servidor após conferir login e plano.
 
 # Guarda Municipal de Balneário Camboriú
-- [ ] Incluir matéria com todo o programa transcrito do Anexo II, aulas originais, exercícios comentados, referências das leis e orientações das cinco etapas; conferir com o edital oficial.
-- [ ] Integrar catálogo, busca, quizzes e conteúdo protegido sem modificar a ordem de acesso das matérias existentes; testar matéria, acesso e celular.
-- [ ] Produzir story de 15 segundos anunciando a inclusão; aguarda aprovação do roteiro e do uso de créditos.
-- [ ] Story ajustado conforme escolha do usuário: somente textos e música calma, sem voz; reutilizar a faixa calma anterior se disponível.
+- [x] Incluir programa integral do Anexo II e 48 páginas do edital, 36 guias originais, 36 atividades, 50 questões comentadas, referências legais e orientações das cinco etapas; revisão independente conferiu cronograma, pesos, TAF e gabaritos.
+- [x] Integrar Matérias → Concursos, pesquisa direta e Quiz; preservar posições de acesso e excluir geração de séries escolares para o concurso. Navegação autenticada, página 44, referências, aula por pesquisa, celular e visitante sem login verificados. Testes de plano e conteúdo passaram.
+- [x] Produzir story de 15 segundos, somente textos e música calma anterior, sem voz; duração, formato e imagens das cenas conferidos. Suavidade e música não conferidas ouvindo a reprodução inteira.
+- [ ] Aprofundar todos os artigos das leis em aulas e ampliar banco de exercícios: o programa está integral, mas os 36 guias não equivalem a cobertura didática exaustiva. Texto integral local e referências federais disponíveis; atualidades continuam dinâmicas.
+- [ ] Publicar antes de postar o story que anuncia “Agora no Sabe Mais”; aguarda publicação pelo responsável.

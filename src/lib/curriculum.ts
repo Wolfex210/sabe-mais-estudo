@@ -693,6 +693,8 @@ export const curriculum: Record<string, Topics> = {
 
 // Garante seletor de ano escolar também para as matérias adicionadas ao catálogo.
 for (const subject of subjects) {
+  // Contest preparation follows the edital, not school-year curricula.
+  if (subject.slug === "guarda-municipal-balneario-camboriu") continue;
   if (curriculum[subject.slug]) continue;
   const topicsByYear: Topics = {};
   YEARS.forEach((year, yearIndex) => {

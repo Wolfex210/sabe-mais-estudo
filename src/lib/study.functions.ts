@@ -129,7 +129,7 @@ export const getSearchIndex = createServerFn({ method: "POST" })
       ...getLearningUnits(s.slug).map((unit) => ({ id: `learning-unit-${unit.id}`, title: unit.title, detail: `${s.name} · Trilha guiada`, slug: s.slug, year: "", kind: "Trilha" as const, searchable: `${unit.title} ${s.name} ${unit.stage} ${unit.objectives.join(" ")} ${unit.prerequisites.join(" ")} ${unit.explanation}` })),
       ...(getReinforcement(s.slug)?.topicos ?? []).map((topic, index) => ({ id: `reinforcement-topic-${index}`, title: topic.titulo, detail: `${s.name} · Reforço`, slug: s.slug, year: "", kind: "Resumo" as const, searchable: `${topic.titulo} ${s.name} ${topic.explicacao}` })),
       ...(getReinforcement(s.slug)?.exercicios ?? []).map(ex => ({ id: `reinforcement-exercise-${ex.n}`, title: ex.enunciado, detail: `${s.name} · ${ex.tipo}`, slug: s.slug, year: "", kind: "Exercício" as const, searchable: `${ex.enunciado} ${s.name}` })),
-      ...YEARS.flatMap((y) => (curriculum[s.slug]?.[y] ?? []).map((item, index) => {
+      ...(s.slug === "guarda-municipal-balneario-camboriu" ? [] : YEARS).flatMap((y) => (curriculum[s.slug]?.[y] ?? []).map((item, index) => {
         const title = parseTopic(item).title;
         return { id: `topic-${index}`, title, detail: `${s.name} · ${YEAR_LABEL[y]}`, slug: s.slug, year: y, kind: "Assunto" as const, searchable: `${title} ${s.name} ${YEAR_LABEL[y]}` };
       })),
