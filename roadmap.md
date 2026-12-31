@@ -1,3 +1,7 @@
+# Lia e Nico — números e cores
+- [x] Preparar roteiro de caça ao tesouro com números de 1 a 10 e pistas coloridas, ajustado para 10 minutos em formato horizontal para YouTube.
+- [ ] Produzir episódio com vozes da opção A e animação suave; aguarda aprovação do roteiro e autorização para uso de créditos sem estimativa confiável.
+
 # Instalação pelo Chrome
 - [x] Corrigir os ícones de instalação e oferecer prompt nativo ou instruções para Chrome no computador, Android e acesso encontrado pelo Google; sem Play Store ou modo offline novo. Instalador nativo, ausência de erros de instalação e celular verificados.
 - [x] Fazer o botão da página abrir a instalação direto, sem passar antes pela janela de tutoriais; chamada ao instalador nativo e ausência do modal verificadas no navegador.
