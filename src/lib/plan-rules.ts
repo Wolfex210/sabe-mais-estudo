@@ -16,3 +16,10 @@ export function limitsForPlan(plan: PlanId | "trial" | null): PlanLimits {
 export function isTrialActive(createdAt: string | undefined, now = Date.now()) {
   return !!createdAt && now - new Date(createdAt).getTime() < TRIAL_DAYS * 86400000;
 }
+
+/** Texto do prazo autenticado, com o mesmo marco inicial usado pela autorização. */
+export function trialDaysRemaining(createdAt: string | undefined, now = Date.now()) {
+  if (!createdAt) return 0;
+  const remaining = new Date(createdAt).getTime() + TRIAL_DAYS * 86400000 - now;
+  return Number.isFinite(remaining) ? Math.min(TRIAL_DAYS, Math.max(0, Math.ceil(remaining / 86400000))) : 0;
+}

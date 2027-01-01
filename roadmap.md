@@ -1,3 +1,9 @@
+# Página inicial e vídeo do concurso
+- [x] Destacar escola, faculdade e Guarda Municipal, retirar publicidade reservada e apresentar preços e prazo grátis com clareza.
+- [x] Oferecer amostra pública autoral de três questões, com correção, explicações e convite para continuar, sem abrir conteúdo pago.
+- [ ] Conferir computador, celular, links, resultado da amostra e testes de prazo.
+- [ ] Produzir vídeo vertical de 20 segundos com narração feminina e música anterior, anunciando apenas o concurso disponível; aprovado pelo responsável, iniciar depois de conferir a página inicial.
+
 # Lia e Nico — números e cores
 - [x] Preparar roteiro de caça ao tesouro com números de 1 a 10 e pistas coloridas, ajustado para 10 minutos em formato horizontal para YouTube.
 - [ ] Produzir episódio com vozes da opção A e animação suave; aguarda aprovação do roteiro e autorização para uso de créditos sem estimativa confiável.

@@ -3,11 +3,11 @@ import { Check } from "lucide-react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { SiteLayout, PageHeader, Card } from "@/components/SiteLayout";
-import { useAppState, trialDaysLeft } from "@/lib/store";
 import { useAuth } from "@/lib/auth";
 import { STRIPE_PLANS, type PlanId } from "@/lib/stripe-plans";
 import { paymentsAvailable, isTestPayment } from "@/lib/stripe";
 import { StripeEmbeddedCheckout } from "@/components/StripeEmbeddedCheckout";
+import { TRIAL_DAYS, trialDaysRemaining } from "@/lib/plan-rules";
 
 export const Route = createFileRoute("/planos")({
   head: () => ({
@@ -71,9 +71,8 @@ const plans: Array<{
 ];
 
 function Planos() {
-  const s = useAppState();
-  const left = trialDaysLeft(s);
   const { user, loading } = useAuth();
+  const left = user ? trialDaysRemaining(user.created_at) : 0;
   const [selectedPlan, setSelectedPlan] = useState<PlanId | null>(null);
 
   return (
@@ -82,13 +81,13 @@ function Planos() {
       {isTestPayment() && <div className="border-b border-primary/30 bg-primary/10 px-4 py-2 text-center text-sm text-foreground">Os pagamentos nesta prévia são apenas de teste. Nenhum valor real será cobrado.</div>}
       <PageHeader
         title="Sabe Mais Premium"
-        subtitle="Comece com 4 dias grátis e depois escolha o plano que combina com a sua rotina."
+        subtitle={`Comece com ${TRIAL_DAYS} dias grátis e depois escolha o plano que combina com a sua rotina.`}
       />
       <div className="mx-auto w-full max-w-6xl px-4 py-12">
         <Card className="text-center">
           <p className="text-sm font-semibold uppercase tracking-wide text-primary">Teste grátis</p>
           <p className="mt-2 text-2xl font-bold text-foreground">
-            {left > 0 ? `Você tem ${left} dia(s) grátis restantes` : "Seu período grátis terminou"}
+            {loading ? "Conferindo seu período grátis…" : !user ? `Crie sua conta para começar ${TRIAL_DAYS} dias grátis` : left > 0 ? `Você tem ${left} dia(s) grátis restantes` : "Seu período grátis terminou"}
           </p>
           <p className="mt-1 text-sm text-muted-foreground">
             A assinatura só é registrada no Sabe Mais após a confirmação do pagamento.
